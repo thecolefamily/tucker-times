@@ -1,0 +1,28 @@
+name: Print the morning paper
+
+on:
+  schedule:
+    # 10:15 UTC = 5:15 AM Eastern in winter (6:15 AM in summer)
+    - cron: "15 10 * * *"
+  workflow_dispatch: # adds a "Run workflow" button so you can refresh it by hand
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gather headlines
+        run: python build_news.py
+      - name: Save today's paper
+        run: |
+          git config user.name "Tucker Times Press"
+          git config user.email "actions@users.noreply.github.com"
+          git add news.json
+          git diff --staged --quiet || git commit -m "Morning edition $(date -u +%F)"
+          git push
