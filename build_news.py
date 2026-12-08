@@ -1,0 +1,183 @@
+"""Builds news.json for The Tucker Times.
+
+Runs every morning on GitHub (see .github/workflows/daily-news.yml).
+Uses only Python's standard library and Google News RSS feeds, so there
+is nothing to install and no API key to manage.
+"""
+import json
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+BASE = "https://news.google.com/rss"
+TAIL = "hl=en-US&gl=US&ceid=US:en"
+
+
+def search(q):
+    return f"{BASE}/search?q={urllib.parse.quote(q)}&{TAIL}"
+
+
+def topic(name):
+    return f"{BASE}/headlines/section/topic/{name}?{TAIL}"
+
+
+# Each section: (feed URL or list of feed URLs, how many stories to keep).
+# With a list, earlier feeds fill first: Boston teams pull from the Globe
+# (Tucker subscribes) and top up from everywhere else.
+SECTIONS = {
+    "nsb":      (search('"New Smyrna Beach" OR "Edgewater" OR "Volusia County" when:3d'), 5),
+    "oob":      (search('"Old Orchard Beach" OR Saco OR Biddeford OR Scarborough when:7d'), 5),
+    "florida":  (search('"Central Florida" OR Orlando OR Daytona OR "Space Coast" when:2d'), 5),
+    "maine":    (search('Maine OR "New Hampshire" OR Massachusetts site:pressherald.com OR site:bostonglobe.com when:2d'), 5),
+    "bruins":   ([search('"Boston Bruins" site:bostonglobe.com when:3d'), search('"Boston Bruins" when:2d')], 5),
+    "nhl":      (search('NHL when:1d -Bruins'), 4),
+    "celtics":  ([search('"Boston Celtics" site:bostonglobe.com when:3d'), search('"Boston Celtics" when:2d')], 3),
+    "patriots": ([search('"New England Patriots" site:bostonglobe.com when:3d'), search('"New England Patriots" when:2d')], 3),
+    "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
+    "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
+    "nation":   (topic("NATION"), 8),
+    "world":    (topic("WORLD"), 6),
+}
+LEAD_FEED = f"{BASE}?{TAIL}"  # Google News top stories
+
+# Boston teams for "This Week in Boston Sports" (ESPN's public schedule feed)
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+TEAMS = [
+    ("Bruins", "hockey/nhl", "bos"),
+    ("Celtics", "basketball/nba", "bos"),
+    ("Patriots", "football/nfl", "ne"),
+    ("Red Sox", "baseball/mlb", "bos"),
+]
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (TuckerTimes)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def score(c):
+    s = c.get("score")
+    if isinstance(s, dict):
+        return s.get("displayValue")
+    return s
+
+
+def team_week(name, path, abbr, now):
+    data = get_json(f"{ESPN}/{path}/teams/{abbr}/schedule")
+    games = []
+    for ev in data.get("events", []):
+        comp = (ev.get("competitions") or [{}])[0]
+        sides = comp.get("competitors") or []
+        us = next((c for c in sides if (c.get("team") or {}).get("abbreviation", "").lower() == abbr), None)
+        them = next((c for c in sides if c is not us), None)
+        if not us or not them:
+            continue
+        when = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+        status = (comp.get("status") or ev.get("status") or {}).get("type", {})
+        venue = comp.get("venue") or {}
+        addr = venue.get("address") or {}
+        tv = next((b.get("media", {}).get("shortName") for b in comp.get("broadcasts") or []
+                   if (b.get("type") or {}).get("shortName") == "TV"), None)
+        games.append({
+            "date": when.isoformat(),
+            "home": us.get("homeAway") == "home",
+            "opp": (them.get("team") or {}).get("shortDisplayName") or (them.get("team") or {}).get("displayName"),
+            "venue": venue.get("fullName"),
+            "city": ", ".join(x for x in [addr.get("city"), addr.get("state")] if x),
+            "tv": tv,
+            "done": bool(status.get("completed")),
+            "detail": status.get("shortDetail"),
+            "us": score(us), "them": score(them),
+            "won": us.get("winner"),
+        })
+    games.sort(key=lambda g: g["date"])
+    done = [g for g in games if g["done"]]
+    last = done[-1] if done else None
+    # Only show a "last game" from the past three weeks; otherwise it's the offseason
+    if last and (now - datetime.fromisoformat(last["date"])).days > 21:
+        last = None
+    week = [g for g in games if not g["done"]
+            and 0 <= (datetime.fromisoformat(g["date"]) - now).total_seconds() <= 7 * 86400 + 6 * 3600]
+    return {"team": name, "last": last, "next": week}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (TuckerTimes)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    items = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        source = (it.findtext("source") or "").strip()
+        # Google adds " - Source Name" to the end of each headline
+        if source and title.endswith(" - " + source):
+            title = title[: -len(" - " + source)]
+        link = (it.findtext("link") or "").strip()
+        if title and link.startswith("https://"):
+            items.append({"title": title, "source": source or "News", "url": link})
+    return items
+
+
+def main():
+    seen = set()
+
+    def fresh(items, n):
+        out = []
+        for s in items:
+            key = s["title"].lower()[:60]
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(s)
+            if len(out) == n:
+                break
+        return out
+
+    try:
+        lead = fresh(fetch(LEAD_FEED), 1)[0]
+    except Exception as e:
+        print("lead failed:", e)
+        lead = None
+
+    sections = {}
+    for name, (urls, n) in SECTIONS.items():
+        pool = []
+        for url in (urls if isinstance(urls, list) else [urls]):
+            try:
+                pool += fetch(url)
+            except Exception as e:
+                print(f"{name} feed failed:", e)
+        sections[name] = fresh(pool, n)
+
+    # If almost everything failed, keep yesterday's paper instead of printing a blank one
+    if sum(len(v) for v in sections.values()) < 10:
+        raise SystemExit("Too few stories fetched; keeping the existing news.json")
+
+    if lead is None:
+        lead = sections["nation"][0] if sections["nation"] else {"title": "Good morning, Tucker", "source": "The Tucker Times", "url": ""}
+    lead["kicker"] = "Top Story"
+
+    games = []
+    now = datetime.now(timezone.utc)
+    for name, path, abbr in TEAMS:
+        try:
+            games.append(team_week(name, path, abbr, now))
+        except Exception as e:
+            print(f"{name} schedule failed:", e)
+            games.append({"team": name, "last": None, "next": []})
+
+    data = {
+        "updated": datetime.now(timezone.utc).isoformat(),
+        "games": games,
+        "lead": lead,
+        "sections": sections,
+    }
+    with open("news.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    print("Wrote news.json:", {k: len(v) for k, v in sections.items()})
+
+
+if __name__ == "__main__":
+    main()
