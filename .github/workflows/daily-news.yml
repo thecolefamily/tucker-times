@@ -2,8 +2,10 @@ name: Print the morning paper
 
 on:
   schedule:
-    # 10:15 UTC = 5:15 AM Eastern in winter (6:15 AM in summer)
-    - cron: "15 10 * * *"
+    # GitHub schedules run on UTC time and can start a little late when GitHub is busy,
+    # so these start early enough to be done by 3 AM and 1 PM Eastern all year.
+    - cron: "30 6 * * *"   # morning paper: 1:30 AM EST / 2:30 AM EDT
+    - cron: "30 16 * * *"  # afternoon refresh: 11:30 AM EST / 12:30 PM EDT
   workflow_dispatch: # adds a "Run workflow" button so you can refresh it by hand
 
 permissions:
@@ -24,5 +26,6 @@ jobs:
           git config user.name "Tucker Times Press"
           git config user.email "actions@users.noreply.github.com"
           git add news.json
-          git diff --staged --quiet || git commit -m "Morning edition $(date -u +%F)"
+          git diff --staged --quiet || git commit -m "Edition $(date -u +%F)"
+          git pull --rebase
           git push
