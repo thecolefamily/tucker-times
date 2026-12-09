@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tucker Times</title>
-<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
+<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -160,6 +160,23 @@ button{font:inherit;cursor:pointer}
 <section class="band"><div class="bandhead"><h2>Home Ports</h2><span>Both towns, every day</span></div><div class="grid" id="home" style="--n:4"></div></section>
 <section class="band"><div class="bandhead"><h2>Sports</h2><span>Hockey first, as it should be</span></div><div class="grid" id="sports" style="--n:4"></div></section>
 <section class="band"><div class="bandhead"><h2>Nation &amp; World</h2><span>Politics, Washington and abroad</span></div><div class="grid" id="nw" style="--n:2"></div></section>
+
+<style>
+.bookband{margin-top:30px}
+#book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.cover{width:clamp(120px,16vw,160px);aspect-ratio:2/3;color:#f3f2ee;padding:16px 12px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 6px 6px 2px;box-shadow:inset 6px 0 0 #0003,0 6px 14px #0003;text-align:center}
+.cover .ct{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(17px,2vw,21px);line-height:1.12;text-wrap:balance;border-top:1px solid #fff6;border-bottom:1px solid #fff6;padding:10px 0;margin-top:14px}
+.cover .ca{font-size:12.5px;letter-spacing:.3px;opacity:.9}
+.bk h3{font-size:clamp(26px,3vw,34px);font-weight:900}
+.bk .by{margin:6px 0 10px}
+.why{font-size:17px;margin:0 0 14px;max-width:62ch}
+.bbtn{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.kb,.bbtn button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--rule);text-decoration:none;font-size:15.5px}
+.kb{background:var(--ink);color:var(--bg)}
+.bbtn button{background:none;color:var(--ink)}
+@media(max-width:520px){#book{grid-template-columns:1fr}.cover{margin:0 auto}}
+</style>
+<section class="bookband"><div class="bandhead"><h2>Book of the Week</h2><span>Picked for Tucker</span></div><div id="book"></div></section>
 
 <style>
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;margin-top:30px}
@@ -463,6 +480,73 @@ const TIPS=[
  'Near the end of a game, play to the board: when you’re well ahead, peg safely and close it out.'
 ];
 $('tip').textContent=TIPS[((dayNum%TIPS.length)+TIPS.length)%TIPS.length];
+
+/* ---- Book of the Week: a new pick every Monday; "Already read it" skips to the next one on this iPad ---- */
+const BOOKS=[
+ ['Grant','Ron Chernow','Biography','From the author of the Hamilton biography you already loved: the general who won the Civil War and the president who tried to win the peace.'],
+ ['In the Heart of the Sea','Nathaniel Philbrick','Adventure','A Nantucket whaleship rammed by a sperm whale in 1820 and the crew’s desperate months in open boats. The true story behind Moby-Dick.'],
+ ['The Lincoln Lawyer','Michael Connelly','Legal thriller','A sharp defense attorney working out of the back of his Lincoln. For a David Rosenfelt fan, it’s Andy Carpenter with a harder edge.'],
+ ['Killers of the Flower Moon','David Grann','True crime','The 1920s murders of wealthy Osage Nation members and the early FBI case that cracked them open.'],
+ ['Lone Survivor','Marcus Luttrell','Navy SEALs','The SEAL account of Operation Red Wings in Afghanistan, told by the only member of his team to make it home.'],
+ ['John Adams','David McCullough','Biography','The Pulitzer-winning life of the second president, from a Massachusetts farm to the founding of the country.'],
+ ['The Perfect Storm','Sebastian Junger','Adventure','The Gloucester swordfishing boat Andrea Gail and the 1991 nor’easter that swallowed it. New England, boats and the sea.'],
+ ['Black Mass','Dick Lehr & Gerard O’Neill','True crime','Two Boston Globe reporters on Whitey Bulger and the FBI agents who protected him. Pure South Boston.'],
+ ['Dog On It','Spencer Quinn','Mystery','A private-eye series narrated by Chet, the detective’s dog. If you love Rosenfelt’s Tara, you’ll love Chet.'],
+ ['Unbroken','Laura Hillenbrand','Biography','Olympic runner Louis Zamperini’s plane goes down in the Pacific in WWII, and that’s only the beginning.'],
+ ['Extreme Ownership','Jocko Willink & Leif Babin','Navy SEALs','Two SEAL officers from the Battle of Ramadi on the leadership lessons they learned in combat. A natural next read after Goggins.'],
+ ['The Devil in the White City','Erik Larson','True crime','The 1893 Chicago World’s Fair and the serial killer who hunted visitors in its shadow.'],
+ ['Endurance','Alfred Lansing','Adventure','Shackleton’s ship crushed by Antarctic ice and the 28 men who refused to die. A classic survival story.'],
+ ['Steve Jobs','Walter Isaacson','Biography','Isaacson wrote the Elon Musk book too. Same author, same up-close style, a different genius.'],
+ ['Killing Floor','Lee Child','Thriller','The first Jack Reacher novel: a drifter, a small Georgia town and a lot of trouble. Fast and action-forward.'],
+ ['The Boys in the Boat','Daniel James Brown','History','Nine working-class rowers from Washington state chase gold at Hitler’s 1936 Berlin Olympics.'],
+ ['The Game','Ken Dryden','Hockey','The Hall of Fame goalie’s look inside a 1970s Canadiens season. Often called the best hockey book ever written.'],
+ ['The River of Doubt','Candice Millard','Adventure','Teddy Roosevelt nearly dies mapping an unexplored Amazon river after losing the 1912 election.'],
+ ['In Cold Blood','Truman Capote','True crime','The 1959 murder of a Kansas farm family and the two drifters who did it. The book that invented modern true crime.'],
+ ['American Sniper','Chris Kyle','Navy SEALs','The memoir of the most lethal sniper in U.S. military history, four tours in Iraq and the cost at home.'],
+ ['1776','David McCullough','History','Washington’s army through the year the Revolution almost ended before it began, starting with the siege of Boston.'],
+ ['The Terminal List','Jack Carr','Thriller','A former Navy SEAL writes a SEAL commander hunting the people who set up his team. Action from page one.'],
+ ['Into Thin Air','Jon Krakauer','Adventure','A journalist on Everest during the deadly 1996 storm. Gripping and hard to put down.'],
+ ['Master Thieves','Stephen Kurkjian','True crime','The 1990 Isabella Stewart Gardner Museum heist, still unsolved, and the Boston gangsters behind it.'],
+ ['Washington: A Life','Ron Chernow','Biography','Chernow again, this time on the man Hamilton served under. The fullest portrait of Washington in one book.'],
+ ['Shadow Divers','Robert Kurson','Adventure','Two wreck divers find a mystery U-boat off the New Jersey coast and risk everything to identify it.'],
+ ['Mystic River','Dennis Lehane','Thriller','Three boyhood friends from a Boston neighborhood are pulled back together by a murder.'],
+ ['Band of Brothers','Stephen E. Ambrose','History','Easy Company of the 101st Airborne from Normandy to Hitler’s Eagle’s Nest.'],
+ ['The Wager','David Grann','Adventure','A British warship wrecked off Patagonia in 1741, a mutiny, and two groups of survivors with very different stories.'],
+ ['Orr: My Story','Bobby Orr','Hockey','The greatest Bruin tells his own story, from Parry Sound to the flying goal.'],
+ ['Helter Skelter','Vincent Bugliosi','True crime','The prosecutor who convicted Charles Manson walks through the case. One of the bestselling true crime books ever.'],
+ ['Shoe Dog','Phil Knight','Biography','The Nike founder on selling running shoes out of his car. Honest, funny and full of near-disasters.'],
+ ['The Gray Man','Mark Greaney','Thriller','A legendary ex-CIA operative with every hit squad in Europe after him. Nonstop action.'],
+ ['Ghost Soldiers','Hampton Sides','History','The 1945 Army Ranger raid to rescue 500 POWs from a Japanese camp in the Philippines.'],
+ ['Team of Rivals','Doris Kearns Goodwin','Biography','How Lincoln won over the men who ran against him and built his cabinet from them.'],
+ ['I’ll Be Gone in the Dark','Michelle McNamara','True crime','A writer’s obsessive hunt for the Golden State Killer, who was finally arrested two years after her death.'],
+ ['No Easy Day','Mark Owen','Navy SEALs','A firsthand account of the SEAL raid that killed Osama bin Laden.'],
+ ['The Boys of Winter','Wayne Coffey','Hockey','The 1980 Miracle on Ice, player by player.'],
+ ['Dead Wake','Erik Larson','History','The last crossing of the Lusitania, told like a thriller even though you know the ending.'],
+ ['A Time to Kill','John Grisham','Legal thriller','Grisham’s first novel: a Mississippi lawyer defends a father who took justice into his own hands.'],
+ ['Undaunted Courage','Stephen E. Ambrose','Adventure','Meriwether Lewis and the expedition across the continent with Clark.'],
+ ['The Wright Brothers','David McCullough','Biography','Two bicycle makers from Dayton teach the world to fly.'],
+ ['The Lost City of Z','David Grann','Adventure','The explorer Percy Fawcett vanishes in the Amazon in 1925, and Grann follows his trail.'],
+ ['Make Your Bed','William H. McRaven','Navy SEALs','The admiral who oversaw the bin Laden raid on ten lessons from SEAL training. A quick, punchy read.'],
+ ['The Godwulf Manuscript','Robert B. Parker','Mystery','The first Spenser novel. A wisecracking Boston private eye with the same humor as Andy Carpenter.'],
+ ['Destiny of the Republic','Candice Millard','History','President Garfield, the assassin who shot him and the doctors who did more damage than the bullet.'],
+ ['The Splendid and the Vile','Erik Larson','History','Churchill’s first year as prime minister, as the Blitz falls on London.'],
+ ['Born to Run','Christopher McDougall','Adventure','A hidden tribe of Mexican ultrarunners and the race that brought them out. For the endurance side of your Goggins streak.']
+];
+const shelf=(()=>{try{return JSON.parse(localStorage.getItem('tt-read')||'[]')}catch(e){return[]}})();
+const weekNo=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,5))/(7*864e5));
+const COVER={'Biography':'#1f3a5f','History':'#5a2a27','Adventure':'#1e4d4a','True crime':'#2b2b2b','Navy SEALs':'#3b4a2a','Thriller':'#6b1f2a','Legal thriller':'#3a2f5a','Mystery':'#4a3b1f','Hockey':'#1f2f4a'};
+function showBook(){
+  let i=((weekNo%BOOKS.length)+BOOKS.length)%BOOKS.length,tries=0;
+  while(shelf.includes(BOOKS[i][0])&&tries++<BOOKS.length)i=(i+1)%BOOKS.length;
+  const [t,a,c,why]=BOOKS[i];
+  const q=encodeURIComponent(t+' '+a);
+  $('book').innerHTML=`<div class="cover" style="background:${COVER[c]||'#333'}"><span class="ct">${esc(t)}</span><span class="ca">${esc(a)}</span></div>
+   <div class="bk"><p class="kicker">${esc(c)}</p><h3>${esc(t)}</h3><p class="by">by ${esc(a)}</p><p class="why">${esc(why)}</p>
+   <div class="bbtn"><a class="kb" href="https://www.amazon.com/s?k=${q}&i=digital-text" target="_blank" rel="noopener">Find it on Kindle</a><button id="readIt" class="alt">Already read it</button></div>
+   <p class="src">A new pick every Monday.${shelf.length?` ${shelf.length} already-read ${shelf.length===1?'book':'books'} skipped.`:''}</p></div>`;
+  $('readIt').addEventListener('click',()=>{shelf.push(t);try{localStorage.setItem('tt-read',JSON.stringify(shelf))}catch(e){}showBook()});
+}
+showBook();
 
 /* ---- Count the Crib ---- */
 let seed=(now.getFullYear()*1000+dayNum+7)>>>0;
