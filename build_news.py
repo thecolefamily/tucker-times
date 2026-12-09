@@ -8,7 +8,9 @@ import json
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import os
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 BASE = "https://news.google.com/rss"
 TAIL = "hl=en-US&gl=US&ceid=US:en"
@@ -36,7 +38,7 @@ SECTIONS = {
     "patriots": ([search('"New England Patriots" site:bostonglobe.com when:3d'), search('"New England Patriots" when:2d')], 3),
     "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
     "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
-    "nation":   (topic("NATION"), 8),
+    "nation":   (topic("NATION"), 14),
     "world":    (topic("WORLD"), 6),
 }
 LEAD_FEED = f"{BASE}?{TAIL}"  # Google News top stories
@@ -49,6 +51,56 @@ TEAMS = [
     ("Patriots", "football/nfl", "ne"),
     ("Red Sox", "baseball/mlb", "bos"),
 ]
+
+
+# Video of the day: one channel per day, in rotation (YouTube's public feeds, no key needed)
+VIDEO_CHANNELS = [
+    ("Animal compilation", "UCPIvT-zcQl2H0vabdXJGcpg", "The Pet Collective"),
+    ("Fail compilation", "UCPDis9pjXuqyI7RYLJ-TTSA", "FailArmy"),
+    ("Stand-up comedy", "UCvlVuntLjdURVD3b3Hx7kxw", "Dry Bar Comedy"),
+]
+YT = "{http://www.youtube.com/xml/schemas/2015}"
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def channel_videos(channel_id):
+    req = urllib.request.Request(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}",
+                                 headers={"User-Agent": "Mozilla/5.0 (TuckerTimes)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    vids = []
+    for e in root.iter(ATOM + "entry"):
+        vid = e.findtext(YT + "videoId")
+        title = (e.findtext(ATOM + "title") or "").strip()
+        link = (e.find(ATOM + "link").get("href") if e.find(ATOM + "link") is not None else "")
+        if vid and title and "/shorts/" not in link:
+            vids.append({"id": vid, "title": title})
+    return vids
+
+
+def pick_video(today):
+    """Same video all day; a new one each morning."""
+    try:
+        with open("news.json", encoding="utf-8") as f:
+            old = json.load(f).get("video")
+        if old and old.get("date") == today:
+            return old
+    except Exception:
+        pass
+    n = datetime.fromisoformat(today).toordinal()
+    for k in range(len(VIDEO_CHANNELS)):
+        category, cid, name = VIDEO_CHANNELS[(n + k) % len(VIDEO_CHANNELS)]
+        try:
+            vids = channel_videos(cid)
+        except Exception as e:
+            print(f"{name} feed failed:", e)
+            continue
+        # Prefer real compilations / full sets over short clips and promos
+        good = [v for v in vids if any(w in v["title"].lower() for w in ("compilation", "funniest", "best", "fails", "week", "stand-up", "standup", "comedy", "|"))] or vids
+        if good:
+            v = good[(n // len(VIDEO_CHANNELS)) % len(good)]
+            return {**v, "channel": name, "category": category, "date": today}
+    return None
 
 
 def get_json(url):
@@ -168,8 +220,12 @@ def main():
             print(f"{name} schedule failed:", e)
             games.append({"team": name, "last": None, "next": []})
 
+    today_et = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    video = pick_video(today_et)
+
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
+        "video": video,
         "games": games,
         "lead": lead,
         "sections": sections,

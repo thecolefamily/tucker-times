@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tucker Times</title>
-<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, family birthdays, boating conditions, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
+<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -95,12 +95,25 @@ button{font:inherit;cursor:pointer}
 .water{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
 .water h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .water h3 small{font:italic 400 13px "Source Serif 4",serif;color:var(--soft)}
-.wx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 8px}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:8px 0 4px}
+.verdict b{font-family:"Playfair Display",serif;font-weight:900;font-size:22px;line-height:1.15}
+.verdict span{font-size:15px;color:var(--soft)}
+.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 8px}
 .wx div{border-left:1px solid var(--hair);padding-left:10px}.wx div:first-child{border:0;padding:0}
-.wx b{display:block;font-family:"Playfair Display",serif;font-size:clamp(22px,2.6vw,28px);line-height:1.1;white-space:nowrap}
-.wx span{font-size:12.5px;color:var(--soft)}
+.wx b{display:block;font-family:"Playfair Display",serif;font-size:clamp(20px,2.4vw,26px);line-height:1.1;white-space:nowrap}
+.wx span{font-size:12.5px;color:var(--soft);line-height:1.35;display:block}
 .feel{font-size:15.5px;margin:0}
-@media(max-width:600px){.wx{grid-template-columns:repeat(2,minmax(0,1fr))}.wx div:nth-child(3){border:0;padding:0}}
+.wkh{font-size:16px;margin:14px 0 0;padding-top:8px;border-top:1px solid var(--hair)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:6px}
+.wk>div{padding:6px 4px;border-left:1px solid var(--hair);text-align:center;font-size:12.5px;line-height:1.35}
+.wk>div:first-child{border-left:0}
+.wk .dn{display:block;font-weight:600;font-size:13.5px}
+.wk .hl{display:block;font-family:"Playfair Display",serif;font-weight:700;font-size:15px;white-space:nowrap}
+.wk .sk,.wk .wd{display:block;color:var(--soft)}
+.rt{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;border:1px solid var(--ink);margin-top:4px;white-space:nowrap}
+.rt.good{background:var(--ink);color:var(--bg)}.rt.rough{border-color:var(--red);color:var(--red)}
+.wxnote{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+@media(max-width:700px){.wx{grid-template-columns:repeat(3,minmax(0,1fr))}.wx div:nth-child(4){border:0;padding:0}.wk{grid-template-columns:repeat(7,minmax(78px,1fr));overflow-x:auto}}
 .hist ol{list-style:none;margin:0;padding:0}
 .hist li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--hair);font-size:15.5px;line-height:1.4}
 .hist li:first-child{border-top:0}
@@ -109,7 +122,12 @@ button{font:inherit;cursor:pointer}
 </style>
 <section class="front">
   <article class="lead"><div id="lead"></div><div class="also" id="also"></div>
-    <div class="water"><h3>On the Water<small id="wxPlace"></small></h3><div class="wx" id="wx"><div><b>&mdash;</b><span>Conditions load once the paper is hosted.</span></div></div><p class="feel" id="feel"></p></div>
+    <div class="water"><h3>On the Water<small id="wxPlace"></small></h3>
+      <div class="verdict" id="verdict"></div>
+      <div class="wx" id="wx"><div><b>&mdash;</b><span>Today’s boating forecast loads once the paper is hosted.</span></div></div>
+      <p class="feel" id="feel"></p>
+      <div id="wkWrap" hidden><h4 class="wkh">The week ahead</h4><div class="wk" id="wk"></div><p class="wxnote">Boating ratings are a rough guide from daytime wind, waves and rain. Always check the marine forecast before heading out.</p></div>
+    </div>
   </article>
   <aside>
     <div class="bday" id="bday" hidden><h3>Family Birthdays</h3><div id="bdayBody"></div></div>
@@ -142,6 +160,22 @@ button{font:inherit;cursor:pointer}
 <section class="band"><div class="bandhead"><h2>Home Ports</h2><span>Both towns, every day</span></div><div class="grid" id="home" style="--n:4"></div></section>
 <section class="band"><div class="bandhead"><h2>Sports</h2><span>Hockey first, as it should be</span></div><div class="grid" id="sports" style="--n:4"></div></section>
 <section class="band"><div class="bandhead"><h2>Nation &amp; World</h2><span>Politics, Washington and abroad</span></div><div class="grid" id="nw" style="--n:2"></div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;margin-top:30px}
+#ringo{margin:0}
+#ringo img{display:block;width:100%;max-height:520px;object-fit:cover;border:1px solid var(--rule)}
+#ringo figcaption{font-style:italic;font-size:15px;color:var(--soft);margin-top:6px}
+.ph{border:1px dashed var(--soft);padding:40px 18px;text-align:center;font-style:italic;color:var(--soft);font-size:15px}
+.frame{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--rule)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vt{font-family:"Playfair Display",serif;font-weight:700;font-size:19px;line-height:1.2;margin:10px 0 3px}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="feat">
+  <div><div class="bandhead"><h2>Ringo Photo of the Day</h2><span>A good boy, every morning</span></div><figure id="ringo"><div class="ph">Ringo’s photo appears here once his album is set up.</div></figure></div>
+  <div><div class="bandhead"><h2>Video of the Day</h2><span id="vcat">Animals, fails and stand-up</span></div><div id="video"><div class="ph">Today’s video appears once the paper is hosted.</div></div></div>
+</section>
 
 <style>
 .games{border-top:4px solid var(--rule);margin-top:30px;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px;align-items:start}
@@ -277,13 +311,14 @@ if(now.getMonth()===11&&now.getDate()===8)showHist(HIST_DEC8);
 else $('hist').innerHTML='<li><span></span><span class="empty">Today’s history loads once the paper is hosted.</span></li>';
 (async()=>{try{
   const m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
-  const r=await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/${m}/${d}`);
-  if(!r.ok)return;const j=await r.json();
+  const get=async k=>{try{const r=await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/${k}/${m}/${d}`);return r.ok?(await r.json())[k]||[]:[]}catch(e){return[]}};
+  const [sel,evs]=await Promise.all([get('selected'),get('events')]);
+  const seen=new Set(),j={selected:[...sel,...evs].filter(e=>{const k=e.year+e.text.slice(0,40);if(seen.has(k))return false;seen.add(k);return true})};
   const US=/United States|U\.S\.|America|Congress|Continental|Confederat|Union Army|Massachusetts|Boston|Maine|Florida|New York|Virginia|Pennsylvania|Washington|Lincoln|Roosevelt|Supreme Court|White House/;
   const all=(j.selected||[]).filter(e=>e.year>1500),us=all.filter(e=>US.test(e.text)),rest=all.filter(e=>!US.test(e.text));
-  const pick=us.slice(0,7);for(const e of rest.reverse()){if(pick.length>=5)break;pick.push(e)}
+  const pick=us.slice(0,6);for(const e of rest){if(pick.length>=4)break;pick.push(e)}
   const rows=pick.sort((a,b)=>a.year-b.year).map(e=>[String(e.year),e.text]);
-  if(rows.length)showHist(rows);
+  if(rows.length){showHist(rows);balance()}
 }catch(e){}})();
 
 /* ---- News rendering ---- */
@@ -302,20 +337,32 @@ function renderGames(list){
   const nx=(t.next||[]).slice(0,3).map(gameLine).join('');
   return `<div class="tm"><h3>${esc(t.team)}${t.sample?'<span class="tag">sample</span>':''}</h3>${last}${nx||`<p class="gm"><span>${L?'No games in the next seven days.':'Offseason. Back soon.'}</span></p>`}</div>`}).join('');
 }
+/* The front page fills its left column with extra national stories so it lines up with the right column */
+let ALSO=3;
+function drawAlso(){const s=NEWS.sections||{},nat=s.nation||[];
+ $('also').innerHTML=nat.slice(0,ALSO).map(story).join('');
+ $('nw').innerHTML=col('Nation','Washington & politics',nat.slice(ALSO).length?nat.slice(ALSO):nat,6)+col('World','Around the globe',s.world,6);}
+function balance(){
+ if(innerWidth<=820)return;
+ const L=document.querySelector('.front .lead'),A=document.querySelector('.front aside');if(!L||!A)return;
+ const nat=(NEWS.sections||{}).nation||[];let guard=0;
+ while(A.offsetHeight-L.offsetHeight>120&&ALSO+3<=nat.length-2&&guard++<4){ALSO+=3;drawAlso()}
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALSO=3;drawAlso();balance()},200)});
 function render(){
  renderGames(NEWS.games);
  const L=NEWS.lead||{},s=NEWS.sections||{},u=safeUrl(L.url);
  const head=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(L.title)}</a>`:esc(L.title);
  $('lead').innerHTML=`<p class="kicker">${esc(L.kicker||'Top Story')}</p><h2>${head}</h2>${L.dek?`<p class="dek">${esc(L.dek)}</p>`:''}<p class="by">From ${esc(L.source)}${L.sample?'<span class="tag">sample</span>':''}</p>`;
- $('also').innerHTML=(s.nation||[]).slice(0,3).map(story).join('');
+ drawAlso();
  const FL=[col('New Smyrna Beach','Volusia County, Fla.',s.nsb),col('Central Florida','Orlando to the Space Coast',s.florida)],ME=[col('Old Orchard Beach','York County, Me.',s.oob),col('Maine & New England','From Kittery to Boston',s.maine)];
  $('home').innerHTML=(SOUTH?[FL[0],ME[0],FL[1],ME[1]]:[ME[0],FL[0],ME[1],FL[1]]).join('');
  $('sports').innerHTML=col('Bruins','Boston’s hockey club',s.bruins,4,'feature')+col('Around the NHL','',s.nhl)+stack([['Celtics',s.celtics,2],['Patriots',s.patriots,2]])+stack([['Red Sox',s.redsox,2],['Golf',s.golf,2]]);
- $('nw').innerHTML=col('Nation','Washington & politics',(s.nation||[]).slice(3).length?(s.nation||[]).slice(3):s.nation,5)+col('World','Around the globe',s.world,5);
+ renderVideo(NEWS.video);
  if(NEWS.updated)$('upd').textContent='Updated '+new Date(NEWS.updated).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
-render();
-(async()=>{try{const r=await fetch('news.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.sections){NEWS=j;$('previewNote').hidden=true;render()}}catch(e){}})();
+render();balance();
+(async()=>{try{const r=await fetch('news.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.sections){NEWS=j;$('previewNote').hidden=true;ALSO=3;render();balance()}}catch(e){}})();
 
 /* ---- Family birthdays (edit birthdays.json to add people) ---- */
 (async()=>{try{
@@ -327,23 +374,72 @@ render();
   const when=b=>b.days===1?'Tomorrow':`in ${b.days} days`;
   let html=today.map(b=>`<p class="big">${/^Tucker\b/.test(b.name)?'Happy birthday to our reader, Tucker!':'Today: happy birthday, '+esc(b.name)+'!'}</p>`).join('');
   if(next.length)html+=`${today.length?'':`<p style="margin:0 0 4px;font-size:14px;color:var(--soft)">${soon.length?'Coming up this month':'Next up'}</p>`}<ul>${next.map(b=>`<li><span>${esc(b.name)}${b.note?` <span class="src">(${esc(b.note)})</span>`:''} · ${MONTHS[b.month-1].slice(0,3)}. ${b.day}</span><b>${when(b)}</b></li>`).join('')}</ul>`;
-  $('bdayBody').innerHTML=html;$('bday').hidden=false;
+  $('bdayBody').innerHTML=html;$('bday').hidden=false;balance();
 }catch(e){}})();
 
-/* ---- On the Water: weather, wind, waves for whichever home port he's in ---- */
+/* ---- On the Water: the whole day's boating outlook plus the week ahead ---- */
 (async()=>{try{
   const P=SOUTH?{n:'New Smyrna Beach',lat:29.03,lon:-80.92,mlat:29.03,mlon:-80.86}:{n:'Old Orchard Beach',lat:43.52,lon:-70.38,mlat:43.50,mlon:-70.34};
   $('wxPlace').textContent=P.n;
-  const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&current=temperature_2m,wind_speed_10m,wind_gusts_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=1`)).json();
-  let m={};try{m=await (await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${P.mlat}&longitude=${P.mlon}&current=wave_height,sea_surface_temperature&length_unit=imperial&timezone=auto`)).json()}catch(e){}
-  const c=w.current||{},d=w.daily||{},mc=m.current||{};
-  const code=c.weather_code,sky=code===0?'Clear':code<=3?'Partly cloudy':code<=48?'Foggy':code<=67?'Rain':code<=77?'Snow':code<=82?'Showers':'Thunderstorms';
-  const sst=mc.sea_surface_temperature!=null?Math.round(mc.sea_surface_temperature*9/5+32):null;
+  const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7`)).json();
+  let m={};try{m=await (await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${P.mlat}&longitude=${P.mlon}&daily=wave_height_max&hourly=sea_surface_temperature&length_unit=imperial&timezone=auto&forecast_days=7`)).json()}catch(e){}
+  const D=w.daily,H=w.hourly,today=D.time[0];
+  const SKY=c=>c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'T-storms';
+  const RATE=(wind,gust,rain,wave)=>(wind<12&&gust<20&&rain<35&&(wave==null||wave<3.5))?'Good':(wind<17&&gust<26&&rain<60&&(wave==null||wave<5))?'Fair':'Rough';
+  const chip=r=>`<span class="rt ${r.toLowerCase()}">${r}</span>`;
+  /* Daytime hours today, 7 AM to 7 PM */
+  const hrs=H.time.map((t,i)=>({t,h:+t.slice(11,13),i})).filter(x=>x.t.startsWith(today)&&x.h>=7&&x.h<=19);
+  const at=(k,x)=>H[k][x.i];
+  const maxOf=k=>Math.max(...hrs.map(x=>at(k,x)));
+  const dWind=Math.round(maxOf('wind_speed_10m')),dLow=Math.round(Math.min(...hrs.map(x=>at('wind_speed_10m',x)))),dGust=Math.round(maxOf('wind_gusts_10m')),dRain=Math.round(maxOf('precipitation_probability'));
+  const waves=(m.daily&&m.daily.wave_height_max)||[];
+  const sstH=(m.hourly&&m.hourly.sea_surface_temperature||[]).filter((v,i)=>v!=null&&m.hourly.time[i].startsWith(today));
+  const sst=sstH.length?Math.round(sstH.reduce((a,b)=>a+b,0)/sstH.length*9/5+32):null;
+  const todayRate=RATE(dWind,dGust,dRain,waves[0]);
+  /* Longest calm stretch of the day */
+  let best=null,run=null;
+  for(const x of hrs){const ok=at('wind_speed_10m',x)<12&&at('wind_gusts_10m',x)<20&&at('precipitation_probability',x)<35;
+    if(ok){run=run?{s:run.s,e:x.h}:{s:x.h,e:x.h}; if(!best||run.e-run.s>best.e-best.s)best={...run}} else run=null}
+  const hr=h=>((h+11)%12+1)+(h<12?' AM':' PM');
   const cell=(b,s)=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`;
-  $('wx').innerHTML=cell(Math.round(c.temperature_2m)+'°',`${sky} · high ${Math.round(d.temperature_2m_max[0])}°, low ${Math.round(d.temperature_2m_min[0])}°`)+cell(Math.round(c.wind_speed_10m)+' mph',`Wind, gusts ${Math.round(c.wind_gusts_10m)}`)+cell(mc.wave_height!=null?mc.wave_height.toFixed(1)+' ft':'—','Waves offshore')+cell(sst!=null?sst+'°':'—','Water temperature');
-  const wind=c.wind_speed_10m;
-  $('feel').textContent=wind<8?'Glassy and calm: a good morning to be out on the boat.':wind<14?'A light chop on the water. Still a pleasant day for boating.':wind<20?'Breezy and choppy. Check the marine forecast before heading out.':'Windy and rough. A better day for the clubhouse than the water.';
+  $('verdict').innerHTML=`<b>Today for boating: ${chip(todayRate)}</b><span>${best&&best.e>best.s?`Best stretch on the water: ${hr(best.s)} to ${hr(best.e+1)}`:'No calm stretch in the forecast today.'}</span>`;
+  $('wx').innerHTML=cell(`${Math.round(D.temperature_2m_max[0])}° / ${Math.round(D.temperature_2m_min[0])}°`,`${SKY(D.weather_code[0])} today`)
+   +cell(`${dLow}–${dWind} mph`,`Daytime wind, gusts to ${dGust}`)
+   +cell(`${dRain}%`,'Highest chance of rain')
+   +cell(waves[0]!=null?`${waves[0].toFixed(1)} ft`:'—','Biggest waves offshore')
+   +cell(sst!=null?`${sst}°`:'—','Water temperature');
+  $('feel').textContent=todayRate==='Good'?'Light winds and a calm sea: a good day to be out on the boat.':todayRate==='Fair'?'Some chop and breeze at times. Doable, but pick your window.':'Windy, rough or wet. A better day for the clubhouse than the water.';
+  $('wk').innerHTML=D.time.map((t,i)=>{const d=new Date(t+'T12:00:00');const r=RATE(D.wind_speed_10m_max[i],D.wind_gusts_10m_max[i],D.precipitation_probability_max[i],waves[i]);
+    return `<div><span class="dn">${i===0?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}</span><span class="hl">${Math.round(D.temperature_2m_max[i])}° / ${Math.round(D.temperature_2m_min[i])}°</span><span class="sk">${SKY(D.weather_code[i])}</span><span class="wd">Wind ${Math.round(D.wind_speed_10m_max[i])} · Rain ${Math.round(D.precipitation_probability_max[i])}%</span>${chip(r)}</div>`}).join('');
+  $('wkWrap').hidden=false;
+  balance();
 }catch(e){}})();
+
+/* ---- Ringo photo of the day, from the shared "ringo" folder on GitHub ---- */
+(async()=>{try{
+  const key=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+  let list=null;try{list=JSON.parse(localStorage.getItem('tt-ringo')||'null')}catch(e){}
+  if(!list||list.d!==key){
+    const r=await fetch('https://api.github.com/repos/thecolefamily/ringo/contents/photos');if(!r.ok)return;
+    const j=await r.json();
+    list={d:key,f:j.filter(f=>f.type==='file'&&/\.(jpe?g|png|webp|gif)$/i.test(f.name)&&/^https:\/\//.test(f.download_url)).map(f=>[f.name,f.download_url])};
+    try{localStorage.setItem('tt-ringo',JSON.stringify(list))}catch(e){}
+  }
+  if(!list.f.length)return;
+  const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+  const order=list.f.slice().sort((a,b)=>hash(a[0])-hash(b[0]));
+  const [name,url]=order[((dayNum%order.length)+order.length)%order.length];
+  const base=name.replace(/\.[^.]+$/,'');
+  const cap=/^(img|dsc|pxl|photo|image|screenshot)[-_ ]?\d/i.test(base)||/^\d+$/.test(base)?'':base.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
+  $('ringo').innerHTML=`<img src="${esc(url)}" alt="Ringo${cap?': '+esc(cap):''}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:''}`;
+}catch(e){}})();
+
+/* ---- Video of the day (picked each morning by the headline script) ---- */
+function renderVideo(v){
+  if(!v||!/^[\w-]{11}$/.test(v.id||''))return;
+  $('vcat').textContent=v.category||'';
+  $('video').innerHTML=`<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="vt">${esc(v.title)}</p><p class="src">${esc(v.channel)} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></p>`;
+}
 
 /* ---- Cribbage tip of the day ---- */
 const TIPS=[
