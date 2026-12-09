@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tucker Times</title>
-<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a countdown to Jenna’s next visit, the distance to Jenna, a Denver news, history and weather update, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
+<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a countdown to Jenna’s next visit, the distance to Jenna, a daily weather face-off, a Denver news, history and weather update, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,23 +70,6 @@ button{font:inherit;cursor:pointer}
 @media(max-width:900px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tm:nth-child(3){border-left:0}.tm:nth-child(n+3){border-top:1px solid var(--hair)}}
 @media(max-width:520px){.teams{grid-template-columns:1fr}.tm,.tm:nth-child(n){border-left:0}.tm+.tm{border-top:1px solid var(--hair)}}
 </style>
-<style>
-.jenna{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border:1px solid var(--rule)}
-.jc{padding:12px 16px;border-left:1px solid var(--hair)}.jc:first-child{border-left:0}
-.jc h3{font-size:17px;margin-bottom:4px}
-.jc .big{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(30px,3.6vw,40px);line-height:1.05;margin:2px 0}
-.jc .big span{font-size:.45em;font-weight:700}
-.jc .sub{margin:2px 0;font-size:14.5px;color:var(--soft)}.jc .sub b{color:var(--ink);font-weight:600}
-.lnk{background:none;border:0;padding:6px 0;min-height:36px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14px}
-.vf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.vf.col{flex-direction:column;align-items:stretch}
-.vf label{font-size:13.5px;color:var(--soft)}
-.vf input{font:16px "Source Serif 4",serif;padding:8px 10px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
-.vf button{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--ink);color:var(--bg)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:760px){.jenna{grid-template-columns:1fr}.jc{border-left:0}.jc+.jc{border-top:1px solid var(--hair)}}
-</style>
-<section class="jenna" aria-label="From Jenna"><div class="jc" id="visit"></div><div class="jc" id="dist"></div><div class="jc" id="season"></div></section>
-
 <section class="week"><h2>This Week in Boston Sports<small>Times Eastern</small></h2><div class="teams" id="teams"></div><div class="wk2"><div id="stand"></div><div id="bsh"></div></div></section>
 
 <style>
@@ -179,6 +162,25 @@ button{font:inherit;cursor:pointer}
 <section class="band"><div class="bandhead"><h2>Home Ports</h2><span>Both towns, every day</span></div><div class="grid" id="home" style="--n:4"></div></section>
 <section class="band"><div class="bandhead"><h2>Sports</h2><span>Hockey first, as it should be</span></div><div class="grid" id="sports" style="--n:4"></div></section>
 <section class="band"><div class="bandhead"><h2>Nation &amp; World</h2><span>Politics, Washington and abroad</span></div><div class="grid" id="nw" style="--n:2"></div></section>
+
+<style>
+.jenna{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border:1px solid var(--rule)}
+.jc{padding:12px 16px;border-left:1px solid var(--hair)}.jc:first-child{border-left:0}
+.jc h3{font-size:17px;margin-bottom:4px}
+.jc .big{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(30px,3.6vw,40px);line-height:1.05;margin:2px 0}
+.jc .big span{font-size:.45em;font-weight:700}
+.jc .sub{margin:2px 0;font-size:14.5px;color:var(--soft)}.jc .sub b{color:var(--ink);font-weight:600}
+.lnk{background:none;border:0;padding:6px 0;min-height:36px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.vf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.vf.col{flex-direction:column;align-items:stretch}
+.vf label{font-size:13.5px;color:var(--soft)}
+.vf input{font:16px "Source Serif 4",serif;padding:8px 10px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.vf button{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--ink);color:var(--bg)}
+.face{grid-column:1/-1;margin:0;padding:9px 16px;border-top:1px solid var(--hair);font-size:15.5px}
+.face b{font-family:"Playfair Display",serif;font-weight:900}.face .w{color:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.jenna{grid-template-columns:1fr}.jc{border-left:0}.jc+.jc{border-top:1px solid var(--hair)}}
+</style>
+<section class="jenna" aria-label="From Jenna"><div class="jc" id="visit"></div><div class="jc" id="dist"></div><div class="jc" id="season"></div><p class="face" id="face" hidden></p></section>
 
 <style>
 .den .grid .story{border-bottom:0;margin:0;padding:0}
@@ -327,6 +329,19 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const now=new Date();
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* Weather face-off: today's high in Denver vs. today's high at home */
+var WX={den:null,home:null};
+function renderFace(){
+  if(WX.den==null||WX.home==null)return;
+  const d=Math.round(WX.den),h=Math.round(WX.home),town=SOUTH?'New Smyrna Beach':'Old Orchard Beach',diff=Math.abs(h-d);
+  const qs=h>d?[`${town} wins by ${diff}°. Jenna’s bundling up.`,`${town} wins by ${diff}°. Rub it in, Tucker.`,`${town} takes it by ${diff}°.`]
+              :[`Denver wins by ${diff}°! Don’t let it go to Jenna’s head.`,`Denver takes it by ${diff}°. Rematch tomorrow.`];
+  const msg=diff<=2?'Dead heat. Call it a tie.':qs[((dayNum%qs.length)+qs.length)%qs.length];
+  const el=document.getElementById('face');if(!el)return;
+  el.innerHTML=`<b>Weather face-off:</b> Denver <b${d>h?' class="w"':''}>${d}°</b> vs. ${esc(town)} <b${h>d?' class="w"':''}>${h}°</b> <span>· ${esc(msg)}</span>`;
+  el.hidden=false;
+}
+
 /* Snowbird season: dates set on his iPad (Snowbird schedule box), otherwise May 1 north and Oct 15 south */
 const SEASON=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('tt-season')||'{}')||{}}catch(e){}
   const ok=v=>/^\d\d-\d\d$/.test(v||'');return{north:ok(s.north)?s.north:'05-01',south:ok(s.south)?s.south:'10-15'}})();
@@ -488,6 +503,7 @@ render();balance();
   const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7`)).json();
   let m={};try{m=await (await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${P.mlat}&longitude=${P.mlon}&daily=wave_height_max&hourly=sea_surface_temperature&length_unit=imperial&timezone=auto&forecast_days=7`)).json()}catch(e){}
   const D=w.daily,H=w.hourly,today=D.time[0];
+  WX.home=D.temperature_2m_max[0];renderFace();
   const SKY=c=>c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'T-storms';
   const RATE=(wind,gust,rain,wave)=>(wind<12&&gust<20&&rain<35&&(wave==null||wave<3.5))?'Good':(wind<17&&gust<26&&rain<60&&(wave==null||wave<5))?'Fair':'Rough';
   const chip=r=>`<span class="rt ${r.toLowerCase()}">${r}</span>`;
@@ -525,6 +541,7 @@ render();balance();
 (async()=>{try{
   const w=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.74&longitude=-104.99&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FDenver&forecast_days=1')).json();
   const D=w.daily,c=D.weather_code[0];
+  WX.den=D.temperature_2m_max[0];renderFace();
   const sky=c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorms';
   const snow=(D.snowfall_sum[0]||0)/2.54; /* snowfall comes in centimeters; shown in inches */
   const it=(b,s)=>`<span class="it"><b>${esc(b)}</b><span>${esc(s)}</span></span>`;
@@ -542,7 +559,8 @@ let FAMILY={};
 function renderVisit(edit){
   const t0=parseDay(ymd(now));
   let mine='';try{mine=localStorage.getItem('tt-visit')||''}catch(e){}
-  const opts=[mine,FAMILY.next_visit].map(parseDay).filter(d=>d&&d>=t0).sort((a,b)=>a-b);
+  const fam=[FAMILY.next_visit,...(Array.isArray(FAMILY.visits)?FAMILY.visits:[])];
+  const opts=[mine,...fam].map(parseDay).filter(d=>d&&d>=t0).sort((a,b)=>a-b);
   const next=opts[0];
   if(next&&!edit){
     const days=Math.round((next-t0)/864e5);
