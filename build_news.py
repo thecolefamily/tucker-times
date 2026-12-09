@@ -167,6 +167,37 @@ def dad_joke(today):
     return {"text": j["joke"].strip(), "date": today}
 
 
+def book_list():
+    """Read the Book of the Week list straight out of index.html, so there's only one list to maintain."""
+    import re
+    page = open("index.html", encoding="utf-8").read()
+    block = page[page.index("const BOOKS=["):page.index("];", page.index("const BOOKS=["))]
+    return re.findall(r"\['([^']+)','([^']+)','[^']+','", block)
+
+
+def book_covers():
+    """Cover images from Open Library, looked up once per book and remembered in news.json."""
+    try:
+        with open("news.json", encoding="utf-8") as f:
+            covers = json.load(f).get("covers") or {}
+    except Exception:
+        covers = {}
+    looked = 0
+    for title, author in book_list():
+        if title in covers or looked >= 60:
+            continue
+        looked += 1
+        q = urllib.parse.urlencode({"title": title.replace("’", "'"), "author": author.split(" & ")[0].replace("’", "'"),
+                                    "limit": 5, "fields": "cover_i,title"})
+        try:
+            docs = get_json(f"https://openlibrary.org/search.json?{q}").get("docs", [])
+            cid = next((d["cover_i"] for d in docs if d.get("cover_i")), None)
+            covers[title] = f"https://covers.openlibrary.org/b/id/{cid}-L.jpg" if cid else ""
+        except Exception as e:
+            print(f"cover for {title} failed:", e)
+    return covers
+
+
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (TuckerTimes)"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -298,6 +329,7 @@ def main():
     standings = safe("standings", atlantic_standings) or []
     rosenfelt = safe("rosenfelt", latest_rosenfelt, int(today_et[:4]))
     joke = safe("joke", dad_joke, today_et)
+    covers = safe("covers", book_covers) or {}
 
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
@@ -306,6 +338,7 @@ def main():
         "standings": standings,
         "rosenfelt": rosenfelt,
         "joke": joke,
+        "covers": covers,
         "games": games,
         "lead": lead,
         "sections": sections,

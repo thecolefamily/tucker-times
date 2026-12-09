@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tucker Times</title>
-<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a Denver news and weather corner, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
+<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a Denver news and weather update, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -171,7 +171,7 @@ button{font:inherit;cursor:pointer}
 .dwx .it b{font-family:"Playfair Display",serif;font-size:20px;margin-right:4px}
 .dwx .it span{color:var(--soft)}
 </style>
-<section class="band den"><div class="bandhead"><h2>Jenna’s Denver</h2><span>News from Jenna’s neck of the woods</span></div>
+<section class="band den"><div class="bandhead"><h2>Jenna’s Denver Update</h2><span>News from Jenna’s neck of the woods</span></div>
   <div class="grid" id="denver" style="--n:4"></div>
   <div class="dwx" id="dwx"><h3>Denver weather today</h3><span class="it"><span>Loads once the paper is hosted.</span></span></div>
 </section>
@@ -180,6 +180,8 @@ button{font:inherit;cursor:pointer}
 .bookband{margin-top:30px}
 #book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
 .cover{width:clamp(120px,16vw,160px);aspect-ratio:2/3;color:#f3f2ee;padding:16px 12px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 6px 6px 2px;box-shadow:inset 6px 0 0 #0003,0 6px 14px #0003;text-align:center}
+@media(max-width:520px){.cimg{margin:0 auto}}
+.cimg{display:block;width:clamp(120px,16vw,160px);aspect-ratio:2/3;object-fit:cover;border-radius:2px 6px 6px 2px;box-shadow:0 6px 14px #0003;background:var(--box)}
 .cover .ct{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(17px,2vw,21px);line-height:1.12;text-wrap:balance;border-top:1px solid #fff6;border-bottom:1px solid #fff6;padding:10px 0;margin-top:14px}
 .cover .ca{font-size:12.5px;letter-spacing:.3px;opacity:.9}
 .bk h3{font-size:clamp(26px,3vw,34px);font-weight:900}
@@ -252,6 +254,7 @@ button{font:inherit;cursor:pointer}
 .joke .jq{font-size:17px;line-height:1.45;margin:0}
 .joke .ja{font-family:"Playfair Display",serif;font-weight:700;font-size:18px;margin:10px 0 0}
 .jbtn{margin-top:10px;min-height:40px;padding:0 16px;border:1px solid var(--rule);background:none;color:var(--ink)}
+.rosen[hidden]{display:none!important}
 .rosen{border:2px solid var(--red);padding:10px 14px;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15.5px}
 .rosen b{color:var(--red)}.rosen .rt2{font-family:"Playfair Display",serif;font-weight:700;font-size:18px}
 .sm{min-height:40px!important;padding:0 14px!important;font-size:14.5px!important;border:1px solid var(--rule);background:none;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
@@ -440,7 +443,7 @@ function render(){
  if(NEWS.updated)$('upd').textContent='Updated '+new Date(NEWS.updated).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
 render();balance();
-(async()=>{try{const r=await fetch('news.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.sections){NEWS=j;$('previewNote').hidden=true;ALSO=3;render();balance()}}catch(e){}})();
+(async()=>{try{const r=await fetch('news.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.sections){NEWS=j;$('previewNote').hidden=true;ALSO=3;render();if(typeof showBook==='function')showBook();balance()}}catch(e){}})();
 
 /* ---- Family birthdays (edit birthdays.json to add people) ---- */
 (async()=>{try{
@@ -612,10 +615,14 @@ function showBook(){
   while(shelf.includes(BOOKS[i][0])&&tries++<BOOKS.length)i=(i+1)%BOOKS.length;
   const [t,a,c,why]=BOOKS[i];
   const q=encodeURIComponent(t+' '+a);
-  $('book').innerHTML=`<div class="cover" style="background:${COVER[c]||'#333'}"><span class="ct">${esc(t)}</span><span class="ca">${esc(a)}</span></div>
+  const drawn=`<div class="cover" style="background:${COVER[c]||'#333'}"><span class="ct">${esc(t)}</span><span class="ca">${esc(a)}</span></div>`;
+  const cv=(NEWS.covers||{})[t];
+  $('book').innerHTML=`${cv&&/^https:\/\/covers\.openlibrary\.org\//.test(cv)?`<img class="cimg" src="${esc(cv)}" alt="Cover of ${esc(t)}">`:drawn}
    <div class="bk"><p class="kicker">${esc(c)}</p><h3>${esc(t)}</h3><p class="by">by ${esc(a)}</p><p class="why">${esc(why)}</p>
    <div class="bbtn"><a class="kb" href="https://www.amazon.com/s?k=${q}&i=digital-text" target="_blank" rel="noopener">Find it on Kindle</a><button id="readIt" class="alt">Already read it</button></div>
    <p class="src">A new pick every Monday.${shelf.length?` ${shelf.length} already-read ${shelf.length===1?'book':'books'} skipped.`:''}</p></div>`;
+  const im=document.querySelector('#book .cimg');
+  if(im){im.addEventListener('error',()=>{im.outerHTML=drawn});im.addEventListener('load',()=>{if(im.naturalWidth<20)im.outerHTML=drawn})}
   $('readIt').addEventListener('click',()=>{shelf.push(t);try{localStorage.setItem('tt-read',JSON.stringify(shelf))}catch(e){}showBook()});
 }
 showBook();
@@ -713,7 +720,7 @@ function renderRosenfelt(){
   $('rosenRead').addEventListener('click',()=>{read.push(r.title);try{localStorage.setItem('tt-rosen',JSON.stringify(read))}catch(e){}$('rosen').hidden=true});
 }
 
-function renderExtras(){renderTides();renderStandings();renderJoke();renderRosenfelt()}
+function renderExtras(){renderTides();renderStandings();renderJoke();renderRosenfelt();showBook()}
 EXTRAS=true;renderExtras();balance();
 
 /* ---- Count the Crib ---- */
