@@ -339,14 +339,17 @@ function renderGames(list){
 }
 /* The front page fills its left column with extra national stories so it lines up with the right column */
 let ALSO=3;
-function drawAlso(){const s=NEWS.sections||{},nat=s.nation||[];
- $('also').innerHTML=nat.slice(0,ALSO).map(story).join('');
- $('nw').innerHTML=col('Nation','Washington & politics',nat.slice(ALSO).length?nat.slice(ALSO):nat,6)+col('World','Around the globe',s.world,6);}
+const pool=()=>{const s=NEWS.sections||{};return [...(s.nation||[]),...(s.world||[])]};
+function drawAlso(){const s=NEWS.sections||{},also=pool().slice(0,ALSO);
+ const rest=l=>(l||[]).filter(x=>!also.includes(x));
+ $('also').innerHTML=also.map(story).join('');
+ $('nw').innerHTML=col('Nation','Washington & politics',rest(s.nation),6)+col('World','Around the globe',rest(s.world),6);}
 function balance(){
  if(innerWidth<=820)return;
  const L=document.querySelector('.front .lead'),A=document.querySelector('.front aside');if(!L||!A)return;
- const nat=(NEWS.sections||{}).nation||[];let guard=0;
- while(A.offsetHeight-L.offsetHeight>120&&ALSO+3<=nat.length-2&&guard++<4){ALSO+=3;drawAlso()}
+ const n=pool().length;let guard=0;
+ const ch=e=>{const c=e.lastElementChild;return c?c.getBoundingClientRect().bottom-e.getBoundingClientRect().top:0};
+ while(ch(A)-ch(L)>120&&ALSO+3<=n-4&&guard++<6){ALSO+=3;drawAlso()}
 }
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALSO=3;drawAlso();balance()},200)});
 function render(){

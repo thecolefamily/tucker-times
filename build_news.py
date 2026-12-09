@@ -38,8 +38,10 @@ SECTIONS = {
     "patriots": ([search('"New England Patriots" site:bostonglobe.com when:3d'), search('"New England Patriots" when:2d')], 3),
     "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
     "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
-    "nation":   (topic("NATION"), 14),
-    "world":    (topic("WORLD"), 6),
+    # Top stories (the lead is taken out first), topped up with Washington news
+    "nation":   ([f"{BASE}?{TAIL}", search('Congress OR "White House" OR "Supreme Court" OR Senate when:1d')], 14),
+    "world":    ([search('site:apnews.com world when:1d'), search('site:bbc.com world when:1d'),
+                  search('Ukraine OR China OR Europe OR "Middle East" OR "United Nations" when:1d')], 8),
 }
 LEAD_FEED = f"{BASE}?{TAIL}"  # Google News top stories
 
