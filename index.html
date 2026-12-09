@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tucker Times</title>
-<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
+<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a Denver news and weather corner, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,7 +70,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:900px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.tm:nth-child(3){border-left:0}.tm:nth-child(n+3){border-top:1px solid var(--hair)}}
 @media(max-width:520px){.teams{grid-template-columns:1fr}.tm,.tm:nth-child(n){border-left:0}.tm+.tm{border-top:1px solid var(--hair)}}
 </style>
-<section class="week"><h2>This Week in Boston Sports<small>Times Eastern</small></h2><div class="teams" id="teams"></div></section>
+<section class="week"><h2>This Week in Boston Sports<small>Times Eastern</small></h2><div class="teams" id="teams"></div><div class="wk2"><div id="stand"></div><div id="bsh"></div></div></section>
 
 <style>
 .front{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);margin-top:18px;border-bottom:1px solid var(--rule);padding-bottom:22px}
@@ -126,12 +126,14 @@ button{font:inherit;cursor:pointer}
       <div class="verdict" id="verdict"></div>
       <div class="wx" id="wx"><div><b>&mdash;</b><span>Today’s boating forecast loads once the paper is hosted.</span></div></div>
       <p class="feel" id="feel"></p>
+      <p class="tides" id="tides"></p><p class="tides" id="sun"></p>
       <div id="wkWrap" hidden><h4 class="wkh">The week ahead</h4><div class="wk" id="wk"></div><p class="wxnote">Boating ratings are a rough guide from daytime wind, waves and rain. Always check the marine forecast before heading out.</p></div>
     </div>
   </article>
   <aside>
     <div class="bday" id="bday" hidden><h3>Family Birthdays</h3><div id="bdayBody"></div></div>
     <div class="box"><h3>Fact of the Day</h3><p class="fact" id="fact"></p></div>
+    <div class="box joke"><h3>Dad Joke of the Day</h3><div id="joke"></div></div>
     <div class="box hist"><h3 id="histTitle">This Day in History</h3><ol id="hist"></ol></div>
   </aside>
 </section>
@@ -162,6 +164,19 @@ button{font:inherit;cursor:pointer}
 <section class="band"><div class="bandhead"><h2>Nation &amp; World</h2><span>Politics, Washington and abroad</span></div><div class="grid" id="nw" style="--n:2"></div></section>
 
 <style>
+.den .grid .story{border-bottom:0;margin:0;padding:0}
+.dwx{margin-top:14px;border-top:1px solid var(--hair);padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+.dwx h3{font-size:18px}
+.dwx .it{font-size:15px;white-space:nowrap}
+.dwx .it b{font-family:"Playfair Display",serif;font-size:20px;margin-right:4px}
+.dwx .it span{color:var(--soft)}
+</style>
+<section class="band den"><div class="bandhead"><h2>Jenna’s Denver</h2><span>News from Jenna’s neck of the woods</span></div>
+  <div class="grid" id="denver" style="--n:4"></div>
+  <div class="dwx" id="dwx"><h3>Denver weather today</h3><span class="it"><span>Loads once the paper is hosted.</span></span></div>
+</section>
+
+<style>
 .bookband{margin-top:30px}
 #book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
 .cover{width:clamp(120px,16vw,160px);aspect-ratio:2/3;color:#f3f2ee;padding:16px 12px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 6px 6px 2px;box-shadow:inset 6px 0 0 #0003,0 6px 14px #0003;text-align:center}
@@ -176,7 +191,7 @@ button{font:inherit;cursor:pointer}
 .bbtn button{background:none;color:var(--ink)}
 @media(max-width:520px){#book{grid-template-columns:1fr}.cover{margin:0 auto}}
 </style>
-<section class="bookband"><div class="bandhead"><h2>Book of the Week</h2><span>Picked for Tucker</span></div><div id="book"></div></section>
+<section class="bookband"><div class="bandhead"><h2>Book of the Week</h2><span>Picked for Tucker</span></div><p class="rosen" id="rosen" hidden></p><div id="book"></div></section>
 
 <style>
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;margin-top:30px}
@@ -220,6 +235,38 @@ button{font:inherit;cursor:pointer}
 #brk li b{white-space:nowrap}
 .tip{margin:18px 0 0}.tip h3{font-size:19px}
 @media(max-width:720px){.games{grid-template-columns:1fr}}
+.tides{font-size:14.5px;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.tides:empty{display:none}.tides b{font-weight:600}.tides span{color:var(--soft)}.tide{white-space:nowrap}.tide span{color:var(--soft)}
+.wk2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:1px solid var(--rule)}
+.wk2>div{padding:10px 14px 12px}.wk2>div+div{border-left:1px solid var(--hair)}
+.wk2 h3{font-size:17px;margin-bottom:6px}
+.wk2 #stand:empty{display:none}
+.st{width:100%;border-collapse:collapse;font-size:14px}
+.st th{font-weight:600;text-align:right;color:var(--soft);font-size:12.5px;padding:2px 4px;border-bottom:1px solid var(--hair)}
+.st td{text-align:right;padding:3px 4px;border-bottom:1px dotted var(--hair);white-space:nowrap}
+.st th:first-child,.st td:first-child{text-align:left}
+.st tr.bos td{font-weight:700}.st tr.bos td:first-child{box-shadow:inset 3px 0 0 var(--red);padding-left:8px}
+.bshd{font-family:"Playfair Display",serif;font-weight:700;color:var(--red);margin:0 0 2px;font-size:16px}
+.bsht{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:720px){.wk2{grid-template-columns:1fr}.wk2>div+div{border-left:0;border-top:1px solid var(--hair)}}
+.joke .jq{font-size:17px;line-height:1.45;margin:0}
+.joke .ja{font-family:"Playfair Display",serif;font-weight:700;font-size:18px;margin:10px 0 0}
+.jbtn{margin-top:10px;min-height:40px;padding:0 16px;border:1px solid var(--rule);background:none;color:var(--ink)}
+.rosen{border:2px solid var(--red);padding:10px 14px;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15.5px}
+.rosen b{color:var(--red)}.rosen .rt2{font-family:"Playfair Display",serif;font-weight:700;font-size:18px}
+.sm{min-height:40px!important;padding:0 14px!important;font-size:14.5px!important;border:1px solid var(--rule);background:none;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
+a.kb.sm{background:var(--ink);color:var(--bg)}
+.disc{border-top:4px solid var(--rule);margin-top:30px;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px;align-items:start}
+.disc[hidden]{display:none}
+.disc h2{font-size:clamp(28px,3.6vw,38px);font-weight:900}
+#six{padding-top:12px}
+.pick{cursor:pointer;transition:transform .15s}
+.pick.on{transform:translateY(-10px);box-shadow:0 0 0 3px var(--red),0 6px 12px #0005}
+#dthrow:disabled{opacity:.45;cursor:default}
+.dmsg{font-family:"Playfair Display",serif;font-weight:700;font-size:19px;margin:12px 0 4px}
+.dl{list-style:none;margin:4px 0 0;padding:0;font-size:15.5px}
+.dl li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--hair);padding:4px 0}
+@media(max-width:720px){.disc{grid-template-columns:1fr}}
 footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--soft);text-align:center}
 </style>
 <section class="games">
@@ -239,6 +286,12 @@ footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:10px;font-si
     <ul id="brk" hidden></ul>
     <div class="box tip"><h3>Cribbage Tip of the Day</h3><p id="tip" style="margin:0"></p></div>
   </div>
+</section>
+
+<section class="disc" id="discard" hidden>
+  <div><p class="kicker">Weekend game</p><h2>The Weekend Discard</h2><p class="how">You’re dealt six. Tap the two you’d throw to the crib, then see how your four-card keep stacks up. Keeps are scored by their average hand points over every possible cut card.</p></div>
+  <div><div class="table"><div><div class="lbl">Your six cards</div><div class="hand" id="six"></div></div></div>
+    <div class="ans"><button id="dthrow" disabled>Throw these two</button><button class="alt" id="dbest">Show the best keeps</button></div><div id="dres" aria-live="polite"></div></div>
 </section>
 
 <footer>Printed with love for Tucker · Headlines link to their original newspapers</footer>
@@ -269,6 +322,7 @@ const PREVIEW={
   nhl:[S('Canadiens Land Larkin in Blockbuster With Detroit','NHL.com'),S('Midseason Look at the Hart Trophy Race','The Athletic')],
   celtics:[S('Celtics Look to Snap Skid at the Garden','Boston Globe')],
   patriots:[S('Patriots Prepare for a December Playoff Push','Boston Globe')],
+  denver:[S('New Light Rail Schedule Starts on the W Line','Denverite'),S('Holiday Lights Return to the Botanic Gardens','The Denver Post'),S('First Big Snow of the Season Hits the Foothills','9News'),S('Union Station Ice Rink Opens for the Winter','Denverite')],
   golf:[S('Tour Pros Head to Florida for the Winter Swing','Golf Digest')],
   redsox:[S('Red Sox Winter Meetings Wish List Starts With Pitching','Boston Globe')],
   nation:[{title:'Nvidia’s Jensen Huang to Testify Before House Intelligence Panel',summary:'The classified hearing is set for Dec. 10.',source:'Reuters',url:'https://www.devdiscourse.com/article/international/4016891-reuters-us-domestic-news-summary'},{title:'Consumer Sentiment Improves for a Second Month',summary:'Households remain unhappy about the cost of living.',source:'Reuters',url:'https://www.devdiscourse.com/article/international/4016891-reuters-us-domestic-news-summary'},{title:'Nearly 30 Million Americans Lacked Health Insurance',summary:'Preliminary data covers the first half of 2026.',source:'Reuters',url:'https://www.devdiscourse.com/article/international/4016650-reuters-us-domestic-news-summary'}],
@@ -370,8 +424,10 @@ function balance(){
  while(ch(A)-ch(L)>120&&ALSO+3<=n&&guard++<6){ALSO+=3;drawAlso()}
 }
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALSO=3;drawAlso();balance()},200)});
+var EXTRAS=false;
 function render(){
  renderGames(NEWS.games);
+ if(EXTRAS)renderExtras();
  const L=NEWS.lead||{},s=NEWS.sections||{},u=safeUrl(L.url);
  const head=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(L.title)}</a>`:esc(L.title);
  $('lead').innerHTML=`<p class="kicker">${esc(L.kicker||'Top Story')}</p><h2>${head}</h2>${L.dek?`<p class="dek">${esc(L.dek)}</p>`:''}<p class="by">From ${esc(L.source)}${L.sample?'<span class="tag">sample</span>':''}</p>`;
@@ -380,6 +436,7 @@ function render(){
  $('home').innerHTML=(SOUTH?[FL[0],ME[0],FL[1],ME[1]]:[ME[0],FL[0],ME[1],FL[1]]).join('');
  $('sports').innerHTML=col('Bruins','Boston’s hockey club',s.bruins,4,'feature')+col('Around the NHL','',s.nhl)+stack([['Celtics',s.celtics,2],['Patriots',s.patriots,2]])+stack([['Red Sox',s.redsox,2],['Golf',s.golf,2]]);
  renderVideo(NEWS.video);
+ $('denver').innerHTML=(s.denver||[]).length?(s.denver||[]).slice(0,4).map(x=>`<div class="col">${story(x)}</div>`).join(''):'<p class="empty">No Denver stories this morning.</p>';
  if(NEWS.updated)$('upd').textContent='Updated '+new Date(NEWS.updated).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 }
 render();balance();
@@ -402,7 +459,7 @@ render();balance();
 (async()=>{try{
   const P=SOUTH?{n:'New Smyrna Beach',lat:29.03,lon:-80.92,mlat:29.03,mlon:-80.86}:{n:'Old Orchard Beach',lat:43.52,lon:-70.38,mlat:43.50,mlon:-70.34};
   $('wxPlace').textContent=P.n;
-  const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7`)).json();
+  const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7`)).json();
   let m={};try{m=await (await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${P.mlat}&longitude=${P.mlon}&daily=wave_height_max&hourly=sea_surface_temperature&length_unit=imperial&timezone=auto&forecast_days=7`)).json()}catch(e){}
   const D=w.daily,H=w.hourly,today=D.time[0];
   const SKY=c=>c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'T-storms';
@@ -430,10 +487,25 @@ render();balance();
    +cell(waves[0]!=null?`${waves[0].toFixed(1)} ft`:'—','Biggest waves offshore')
    +cell(sst!=null?`${sst}°`:'—','Water temperature');
   $('feel').textContent=todayRate==='Good'?'Light winds and a calm sea: a good day to be out on the boat.':todayRate==='Fair'?'Some chop and breeze at times. Doable, but pick your window.':'Windy, rough or wet. A better day for the clubhouse than the water.';
+  const clock=s=>{const [hh,mm]=s.slice(11,16).split(':').map(Number);return `${(hh+11)%12+1}:${String(mm).padStart(2,'0')} ${hh<12?'AM':'PM'}`};
+  if(D.sunrise&&D.sunset)$('sun').innerHTML=`<b>Sunrise</b> ${esc(clock(D.sunrise[0]))} <span>·</span> <b>Sunset</b> ${esc(clock(D.sunset[0]))}`;
   $('wk').innerHTML=D.time.map((t,i)=>{const d=new Date(t+'T12:00:00');const r=RATE(D.wind_speed_10m_max[i],D.wind_gusts_10m_max[i],D.precipitation_probability_max[i],waves[i]);
     return `<div><span class="dn">${i===0?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}</span><span class="hl">${Math.round(D.temperature_2m_max[i])}° / ${Math.round(D.temperature_2m_min[i])}°</span><span class="sk">${SKY(D.weather_code[i])}</span><span class="wd">Wind ${Math.round(D.wind_speed_10m_max[i])} · Rain ${Math.round(D.precipitation_probability_max[i])}%</span>${chip(r)}</div>`}).join('');
   $('wkWrap').hidden=false;
   balance();
+}catch(e){}})();
+
+/* ---- Denver weather for the day ---- */
+(async()=>{try{
+  const w=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=39.74&longitude=-104.99&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FDenver&forecast_days=1')).json();
+  const D=w.daily,c=D.weather_code[0];
+  const sky=c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorms';
+  const snow=(D.snowfall_sum[0]||0)/2.54; /* snowfall comes in centimeters; shown in inches */
+  const it=(b,s)=>`<span class="it"><b>${esc(b)}</b><span>${esc(s)}</span></span>`;
+  $('dwx').innerHTML='<h3>Denver weather today</h3>'+it(`${Math.round(D.temperature_2m_max[0])}° / ${Math.round(D.temperature_2m_min[0])}°`,sky)
+    +it(`${Math.round(D.precipitation_probability_max[0])}%`,'chance of rain or snow')
+    +(snow>=0.1?it(`${snow.toFixed(1)}"`,'of snow'):'')
+    +it(`${Math.round(D.wind_speed_10m_max[0])} mph`,'top wind');
 }catch(e){}})();
 
 /* ---- Ringo photo of the day, from the shared "ringo" folder on GitHub ---- */
@@ -548,6 +620,102 @@ function showBook(){
 }
 showBook();
 
+/* ---- Tides near his Freedom Boat Club dock (from NOAA, gathered by the headline script) ---- */
+function renderTides(){
+  const T=NEWS.tides||{},list=(SOUTH?T.fl:T.me)||[];
+  const where=SOUTH?'North Causeway, New Smyrna':'Portland Harbor';
+  const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const today=list.filter(x=>String(x.t).startsWith(todayStr));
+  const fmt=t=>{const [h,m]=t.slice(11,16).split(':').map(Number);return `${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+  $('tides').innerHTML=today.length?`<b>Tides at ${esc(where)}:</b> `+today.map(x=>`<span class="tide">${x.type==='H'?'High':'Low'} ${esc(fmt(x.t))} <span>(${Number(x.v).toFixed(1)} ft)</span></span>`).join(''):'';
+}
+
+/* ---- Bruins standings (Atlantic Division) and Boston sports history ---- */
+function renderStandings(){
+  const S=NEWS.standings||[];
+  if(!S.length){$('stand').innerHTML='';return}
+  $('stand').innerHTML=`<h3>Atlantic Division</h3><table class="st"><thead><tr><th>Team</th><th>GP</th><th>W-L-OT</th><th>Pts</th></tr></thead><tbody>${S.map(t=>`<tr${t.abbr==='BOS'?' class="bos"':''}><td>${esc(t.team)}</td><td>${esc(t.gp)}</td><td>${esc(t.w)}-${esc(t.l)}-${esc(t.otl)}</td><td><b>${esc(t.pts)}</b></td></tr>`).join('')}</tbody></table>`;
+}
+const BSH=[
+ ['01-01','2010','The Bruins beat the Flyers 2–1 in overtime at Fenway Park in the NHL Winter Classic, on a goal by Marco Sturm.'],
+ ['01-02','2023','The Bruins beat the Penguins 2–1 in the Winter Classic at Fenway Park, with both goals from Jake DeBrusk.'],
+ ['01-09','1979','The Bruins retire Bobby Orr’s No. 4.'],
+ ['01-18','1958','Willie O’Ree takes the ice for the Bruins in Montreal, breaking the NHL’s color barrier.'],
+ ['01-19','2002','The Snow Bowl: the “tuck rule” call and Adam Vinatieri’s kicks in a Foxborough blizzard beat the Raiders.'],
+ ['02-01','2004','Vinatieri does it again: his late field goal wins Super Bowl XXXVIII over the Panthers.'],
+ ['02-01','2015','Malcolm Butler’s goal-line interception seals Super Bowl XLIX against Seattle.'],
+ ['02-03','2002','Adam Vinatieri’s 48-yard kick as time expires wins the Patriots’ first Super Bowl, over the Rams.'],
+ ['02-03','2019','The Patriots beat the Rams 13–3 in Super Bowl LIII for their sixth title.'],
+ ['02-05','2017','Down 28–3, the Patriots storm back to beat Atlanta in the first overtime Super Bowl.'],
+ ['02-06','2005','The Patriots beat the Eagles in Super Bowl XXXIX, their third title in four years.'],
+ ['03-12','1985','Larry Bird scores a Celtics-record 60 points against the Atlanta Hawks.'],
+ ['04-13','1957','The Celtics win their first NBA championship, beating St. Louis in double overtime in Game 7.'],
+ ['04-15','1965','“Havlicek stole the ball!” John Havlicek’s steal seals Game 7 against the 76ers.'],
+ ['04-16','2000','The Patriots draft a quarterback from Michigan named Tom Brady with the 199th pick.'],
+ ['04-19','1897','The first Boston Marathon is run, making it the world’s oldest annual marathon.'],
+ ['04-20','1912','Fenway Park opens. The Red Sox beat the New York Highlanders 7–6 in 11 innings.'],
+ ['04-29','1986','Roger Clemens strikes out 20 Seattle Mariners at Fenway, a major league record.'],
+ ['05-05','1969','Bill Russell wins his 11th and final title as the Celtics beat the Lakers in Game 7.'],
+ ['05-10','1970','Bobby Orr flies through the air after his overtime goal wins the Stanley Cup against St. Louis.'],
+ ['05-11','1972','The Bruins beat the Rangers in Game 6 to win their second Stanley Cup in three years.'],
+ ['05-13','2013','Down 4–1 in the third period of Game 7, the Bruins rally to beat Toronto in overtime.'],
+ ['05-19','2008','Jon Lester throws a no-hitter against Kansas City at Fenway Park.'],
+ ['05-26','1987','Larry Bird steals Isiah Thomas’s inbound pass and feeds Dennis Johnson for the winning layup.'],
+ ['06-04','1976','The Celtics beat Phoenix in triple overtime in Game 5 of the NBA Finals, often called the greatest game ever played.'],
+ ['06-15','2011','The Bruins win the Stanley Cup in Game 7 in Vancouver, their first in 39 years.'],
+ ['06-17','2008','The Celtics beat the Lakers by 39 points to win banner No. 17.'],
+ ['06-17','2024','The Celtics beat Dallas in Game 5 to raise banner No. 18, the most in NBA history.'],
+ ['08-11','2022','The NBA retires Bill Russell’s No. 6 across the entire league.'],
+ ['09-01','2007','Rookie Clay Buchholz throws a no-hitter against Baltimore in only his second big-league start.'],
+ ['09-10','1999','Pedro Martínez strikes out 17 Yankees and allows one hit in the Bronx.'],
+ ['09-28','1941','Ted Williams plays both games of a doubleheader on the final day to finish at .406.'],
+ ['09-28','1960','Ted Williams homers in the final at-bat of his career at Fenway Park.'],
+ ['09-30','2001','Tom Brady makes his first NFL start, a win over the Colts.'],
+ ['10-01','1967','Yaz and the Impossible Dream Red Sox clinch the pennant on the last day of the season.'],
+ ['10-13','1903','The Boston Americans win the first modern World Series, over Pittsburgh.'],
+ ['10-13','2013','David Ortiz’s grand slam ties Game 2 of the ALCS against Detroit, with Torii Hunter flipping over the bullpen wall.'],
+ ['10-19','1966','Bobby Orr plays his first NHL game for the Bruins, against Detroit.'],
+ ['10-20','2004','The Red Sox finish the comeback from 3–0 down to beat the Yankees in Game 7 of the ALCS.'],
+ ['10-21','1975','Carlton Fisk waves his home run fair in the 12th inning of Game 6 of the World Series.'],
+ ['10-27','2004','The Red Sox sweep the Cardinals to win their first World Series in 86 years.'],
+ ['10-28','2007','The Red Sox sweep Colorado for their second title in four seasons.'],
+ ['10-28','2018','The Red Sox beat the Dodgers in Game 5 for their fourth title since 2004.'],
+ ['10-30','2013','The Red Sox win the World Series at Fenway Park for the first time since 1918.'],
+ ['11-23','1984','Boston College’s Doug Flutie throws his Hail Mary to beat Miami as time expires.'],
+ ['12-29','2007','The Patriots beat the Giants to finish the first 16–0 regular season in NFL history.']
+];
+(()=>{
+  const md=`${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const hits=BSH.filter(x=>x[0]===md);
+  const e=hits.length?hits[dayNum%hits.length]:BSH[((dayNum*7)%BSH.length+BSH.length)%BSH.length];
+  const [m,d]=e[0].split('-').map(Number);
+  $('bsh').innerHTML=`<h3>${hits.length?'On this day in Boston sports':'From the Boston sports archives'}</h3><p class="bshd">${MONTHS[m-1]} ${d}, ${e[1]}</p><p class="bsht">${esc(e[2])}</p>`;
+})();
+
+/* ---- Dad joke of the day ---- */
+const JOKES=['Why don’t skeletons fight each other? They don’t have the guts.','What do you call a fake noodle? An impasta.','Why did the scarecrow win an award? Because he was outstanding in his field.','How does a penguin build its house? Igloos it together.','Why don’t eggs tell jokes? They’d crack each other up.','What do you call a boat with a hole in the bottom? A sink.','Why did the golfer bring two pairs of pants? In case he got a hole in one.','What did the ocean say to the beach? Nothing, it just waved.','Why can’t a bicycle stand up by itself? It’s two tired.','What do you call a bear with no teeth? A gummy bear.','Why did the hockey player bring string to the game? So he could tie the score.','What’s a hockey player’s favorite drink? Puckberry juice.','Why are fish so smart? They live in schools.','What did the buffalo say when his son left for college? Bison.','Why did the math book look so sad? It had too many problems.','How do you organize a space party? You planet.','What do you call a sleeping bull? A bulldozer.','Why do seagulls fly over the sea? Because if they flew over the bay, they’d be bagels.','What did one wall say to the other? I’ll meet you at the corner.','Why did the coffee file a police report? It got mugged.','What do you call cheese that isn’t yours? Nacho cheese.','Why did the cribbage player bring a ladder? To get to the next level of the board.','What kind of tree fits in your hand? A palm tree.','Why don’t oysters share their pearls? Because they’re shellfish.','What did the pirate say on his 80th birthday? Aye matey.','I only know 25 letters of the alphabet. I don’t know y.','What do you call a factory that makes okay products? A satisfactory.','Why did the boat get a good grade? It was above C level.'];
+function renderJoke(){
+  const j=(NEWS.joke&&NEWS.joke.text)||JOKES[((dayNum%JOKES.length)+JOKES.length)%JOKES.length];
+  const i=j.indexOf('? ');
+  if(i>0&&i<j.length-2){
+    $('joke').innerHTML=`<p class="jq">${esc(j.slice(0,i+1))}</p><button class="jbtn" id="jbtn">Tell me</button><p class="ja" id="ja" hidden>${esc(j.slice(i+2))}</p>`;
+    $('jbtn').addEventListener('click',()=>{$('ja').hidden=false;$('jbtn').hidden=true;balance()});
+  } else $('joke').innerHTML=`<p class="jq">${esc(j)}</p>`;
+}
+
+/* ---- New from David Rosenfelt ---- */
+function renderRosenfelt(){
+  const r=NEWS.rosenfelt;let read=[];try{read=JSON.parse(localStorage.getItem('tt-rosen')||'[]')}catch(e){}
+  if(!r||!r.title||read.includes(r.title)){$('rosen').hidden=true;return}
+  const q=encodeURIComponent(r.title+' David Rosenfelt');
+  $('rosen').innerHTML=`<b>New from David Rosenfelt:</b> <span class="rt2">${esc(r.title)}</span>${r.year?` <span class="src">(${esc(r.year)})</span>`:''} <a class="kb sm" href="https://www.amazon.com/s?k=${q}&i=digital-text" target="_blank" rel="noopener">Find it on Kindle</a><button class="sm" id="rosenRead">Already read it</button>`;
+  $('rosen').hidden=false;
+  $('rosenRead').addEventListener('click',()=>{read.push(r.title);try{localStorage.setItem('tt-rosen',JSON.stringify(read))}catch(e){}$('rosen').hidden=true});
+}
+
+function renderExtras(){renderTides();renderStandings();renderJoke();renderRosenfelt()}
+EXTRAS=true;renderExtras();balance();
+
 /* ---- Count the Crib ---- */
 let seed=(now.getFullYear()*1000+dayNum+7)>>>0;
 const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
@@ -574,6 +742,44 @@ $('ccheck').addEventListener('click',()=>{const v=$('pts').value.trim();if(v==='
  else $('cmsg').textContent=n<total?'You left points on the board. Count again.':'Too many! Muggins would catch that one. Try again.'});
 $('pts').addEventListener('keydown',e=>{if(e.key==='Enter')$('ccheck').click()});
 $('cshow').addEventListener('click',()=>{$('cmsg').textContent='Here’s the count. A new deal arrives tomorrow.';showCount()});
+/* ---- Weekend Discard: pick the two cards to throw; graded on average hand points over every possible cut ---- */
+function scoreHand(hand,cut){
+  const all=[...hand,cut],val=c=>Math.min(c.r,10),pc=m=>{let n=0;while(m){n+=m&1;m>>=1}return n};let t=0;
+  for(let m=1;m<32;m++){let s=0;for(let i=0;i<5;i++)if(m>>i&1)s+=val(all[i]);if(s===15)t+=2}
+  for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)if(all[i].r===all[j].r)t+=2;
+  for(const k of [5,4,3]){let n=0;for(let m=1;m<32;m++){if(pc(m)!==k)continue;const rs=all.filter((_,i)=>m>>i&1).map(c=>c.r).sort((a,b)=>a-b);if(rs.every((r,i)=>i===0||r===rs[i-1]+1))n++}if(n){t+=n*k;break}}
+  if(hand.every(c=>c.s===hand[0].s))t+=cut.s===hand[0].s?5:4;
+  if(hand.some(c=>c.r===11&&c.s===cut.s))t+=1;
+  return t;
+}
+(()=>{
+  const wd=now.getDay();
+  if(!(wd===0||wd===6||location.hash==='#discard'))return;
+  let sd=(now.getFullYear()*1000+dayNum+99)>>>0;const rn=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+  const dk=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)dk.push({r,s});
+  for(let i=dk.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[dk[i],dk[j]]=[dk[j],dk[i]]}
+  const six=dk.slice(0,6),rest=dk.slice(6);
+  const opts=[];
+  for(let a=0;a<6;a++)for(let b=a+1;b<6;b++){const keep=six.filter((_,i)=>i!==a&&i!==b);let sum=0;for(const c of rest)sum+=scoreHand(keep,c);opts.push({a,b,keep,avg:sum/rest.length})}
+  opts.sort((x,y)=>y.avg-x.avg);
+  $('discard').hidden=false;
+  const sel=new Set();
+  $('six').innerHTML=six.map((c,i)=>card(c).replace('<div class="cd',`<div role="button" tabindex="0" data-i="${i}" class="cd pick`)).join('');
+  const names=k=>k.map(c=>RN[c.r]+SU[c.s]).join(' ');
+  const toggle=el=>{const i=+el.dataset.i;if(sel.has(i))sel.delete(i);else if(sel.size<2)sel.add(i);
+    document.querySelectorAll('#six .pick').forEach(x=>x.classList.toggle('on',sel.has(+x.dataset.i)));$('dthrow').disabled=sel.size!==2};
+  document.querySelectorAll('#six .pick').forEach(el=>{el.addEventListener('click',()=>toggle(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(el)}})});
+  const show=(mine)=>{
+    const top=opts.slice(0,3).map((o,k)=>`<li><span>${k+1}. Keep ${esc(names(o.keep))}</span><b>${o.avg.toFixed(1)}</b></li>`).join('');
+    let msg='';
+    if(mine){const rank=opts.indexOf(mine)+1;msg=rank===1?`Perfect throw! Your keep averages ${mine.avg.toFixed(1)} points, the best possible.`:`Your keep averages ${mine.avg.toFixed(1)} points, number ${rank} of 15. The best keep averages ${opts[0].avg.toFixed(1)}.`}
+    $('dres').innerHTML=`${msg?`<p class="dmsg">${esc(msg)}</p>`:''}<p class="src">Best keeps, averaged over all 46 possible cuts:</p><ul class="dl">${top}</ul>`;
+  };
+  $('dthrow').addEventListener('click',()=>{const [a,b]=[...sel].sort((x,y)=>x-y);show(opts.find(o=>o.a===a&&o.b===b))});
+  $('dbest').addEventListener('click',()=>show(null));
+})();
+
+
 }
 </script>
 </body>

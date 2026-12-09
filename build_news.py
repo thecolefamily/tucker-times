@@ -39,6 +39,9 @@ SECTIONS = {
     "patriots": ([search('"New England Patriots" site:bostonglobe.com when:3d'), search('"New England Patriots" when:2d')], 3),
     "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
     "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
+    # Jenna's Denver: lighter local news first (Denverite), then the Post and everything else
+    "denver":   ([search('site:denverite.com when:3d'), search('site:denverpost.com Denver when:2d'),
+                  search('Denver when:2d')], 4),
     # Top stories (the lead is taken out first), topped up with Washington news
     "nation":   ([f"{BASE}?{TAIL}", search('Congress OR "White House" OR "Supreme Court" OR Senate when:1d')], 20),
     "world":    ([search('Ukraine OR China OR Europe OR "Middle East" OR "United Nations" when:1d'),
@@ -104,6 +107,64 @@ def pick_video(today):
             v = good[(n // len(VIDEO_CHANNELS)) % len(good)]
             return {**v, "channel": name, "category": category, "date": today}
     return None
+
+
+# Tides near his Freedom Boat Club docks (NOAA predictions, high and low only)
+TIDE_STATIONS = {
+    "fl": "8721164",  # New Smyrna Beach, North Causeway (by the Freedom Boat Club dock)
+    "me": "8418150",  # Portland, Casco Bay (Portland and South Portland clubs)
+}
+
+
+def tides(station, today):
+    url = ("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions"
+           f"&application=TuckerTimes&begin_date={today.replace('-', '')}&range=48&datum=MLLW"
+           f"&station={station}&time_zone=lst_ldt&units=english&interval=hilo&format=json")
+    return [{"t": p["t"], "v": p["v"], "type": p["type"]} for p in get_json(url).get("predictions", [])]
+
+
+def atlantic_standings():
+    data = get_json("https://api-web.nhle.com/v1/standings/now")
+    rows = [s for s in data.get("standings", []) if s.get("divisionName") == "Atlantic"]
+    rows.sort(key=lambda s: s.get("divisionSequence", 99))
+    return [{
+        "team": (s.get("teamCommonName") or {}).get("default") or (s.get("teamName") or {}).get("default"),
+        "abbr": (s.get("teamAbbrev") or {}).get("default"),
+        "gp": s.get("gamesPlayed"), "w": s.get("wins"), "l": s.get("losses"),
+        "otl": s.get("otLosses"), "pts": s.get("points"),
+    } for s in rows]
+
+
+def latest_rosenfelt(year):
+    """Newest David Rosenfelt book from Open Library, if it's from this year or next."""
+    data = get_json("https://openlibrary.org/search.json?author=David+Rosenfelt&sort=new&limit=15"
+                    "&fields=title,first_publish_year,author_name")
+    skip = ("box set", "collection", "bundle", "books 1", "omnibus", "set:", "summary", "study guide", "workbook", "analysis")
+    for d in data.get("docs", []):
+        t, y = d.get("title", ""), d.get("first_publish_year")
+        if not t or not y or any(s in t.lower() for s in skip):
+            continue
+        if "David Rosenfelt" not in (d.get("author_name") or []):
+            continue
+        return {"title": t, "year": y} if y >= year else None
+    return None
+
+
+def dad_joke(today):
+    """One clean dad joke per day from icanhazdadjoke.com."""
+    try:
+        with open("news.json", encoding="utf-8") as f:
+            old = json.load(f).get("joke")
+        if old and old.get("date") == today:
+            return old
+    except Exception:
+        pass
+    req = urllib.request.Request("https://icanhazdadjoke.com/", headers={
+        "Accept": "application/json",
+        "User-Agent": "The Tucker Times (https://github.com/thecolefamily/tucker-times)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        j = json.loads(r.read())
+    return {"text": j["joke"].strip(), "date": today}
 
 
 def get_json(url):
@@ -226,9 +287,25 @@ def main():
     today_et = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     video = pick_video(today_et)
 
+    def safe(name, fn, *args):
+        try:
+            return fn(*args)
+        except Exception as e:
+            print(f"{name} failed:", e)
+            return None
+
+    tide_data = {k: safe(f"tides {k}", tides, sid, today_et) or [] for k, sid in TIDE_STATIONS.items()}
+    standings = safe("standings", atlantic_standings) or []
+    rosenfelt = safe("rosenfelt", latest_rosenfelt, int(today_et[:4]))
+    joke = safe("joke", dad_joke, today_et)
+
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
         "video": video,
+        "tides": tide_data,
+        "standings": standings,
+        "rosenfelt": rosenfelt,
+        "joke": joke,
         "games": games,
         "lead": lead,
         "sections": sections,
