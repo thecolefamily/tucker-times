@@ -26,6 +26,7 @@ jobs:
           git config user.name "Tucker Times Press"
           git config user.email "actions@users.noreply.github.com"
           git add news.json
+          if [ -d covers ]; then git add covers; fi
           git diff --staged --quiet || git commit -m "Edition $(date -u +%F)"
           git pull --rebase
           git push
