@@ -339,7 +339,8 @@ function renderGames(list){
 }
 /* The front page fills its left column with extra national stories so it lines up with the right column */
 let ALSO=3;
-const pool=()=>{const s=NEWS.sections||{};return [...(s.nation||[]),...(s.world||[])]};
+/* Filler for the front page never takes the last 5 national or 4 world stories, so those columns stay full */
+const pool=()=>{const s=NEWS.sections||{},n=s.nation||[],w=s.world||[];return [...n.slice(0,Math.max(0,n.length-5)),...w.slice(0,Math.max(0,w.length-4))]};
 function drawAlso(){const s=NEWS.sections||{},also=pool().slice(0,ALSO);
  const rest=l=>(l||[]).filter(x=>!also.includes(x));
  $('also').innerHTML=also.map(story).join('');
@@ -349,7 +350,7 @@ function balance(){
  const L=document.querySelector('.front .lead'),A=document.querySelector('.front aside');if(!L||!A)return;
  const n=pool().length;let guard=0;
  const ch=e=>{const c=e.lastElementChild;return c?c.getBoundingClientRect().bottom-e.getBoundingClientRect().top:0};
- while(ch(A)-ch(L)>120&&ALSO+3<=n-4&&guard++<6){ALSO+=3;drawAlso()}
+ while(ch(A)-ch(L)>120&&ALSO+3<=n&&guard++<6){ALSO+=3;drawAlso()}
 }
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALSO=3;drawAlso();balance()},200)});
 function render(){

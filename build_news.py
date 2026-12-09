@@ -28,7 +28,8 @@ def topic(name):
 # With a list, earlier feeds fill first: Boston teams pull from the Globe
 # (Tucker subscribes) and top up from everywhere else.
 SECTIONS = {
-    "nsb":      (search('"New Smyrna Beach" OR "Edgewater" OR "Volusia County" when:3d'), 5),
+    "nsb":      ([search('"New Smyrna Beach" when:7d'), search('"Volusia County" OR Edgewater OR "Port Orange" when:4d'),
+                  search('site:news-journalonline.com when:3d')], 5),
     "oob":      (search('"Old Orchard Beach" OR Saco OR Biddeford OR Scarborough when:7d'), 5),
     "florida":  (search('"Central Florida" OR Orlando OR Daytona OR "Space Coast" when:2d'), 5),
     "maine":    (search('Maine OR "New Hampshire" OR Massachusetts site:pressherald.com OR site:bostonglobe.com when:2d'), 5),
@@ -39,9 +40,9 @@ SECTIONS = {
     "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
     "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
     # Top stories (the lead is taken out first), topped up with Washington news
-    "nation":   ([f"{BASE}?{TAIL}", search('Congress OR "White House" OR "Supreme Court" OR Senate when:1d')], 14),
-    "world":    ([search('site:apnews.com world when:1d'), search('site:bbc.com world when:1d'),
-                  search('Ukraine OR China OR Europe OR "Middle East" OR "United Nations" when:1d')], 8),
+    "nation":   ([f"{BASE}?{TAIL}", search('Congress OR "White House" OR "Supreme Court" OR Senate when:1d')], 20),
+    "world":    ([search('Ukraine OR China OR Europe OR "Middle East" OR "United Nations" when:1d'),
+                  search('site:bbc.com world when:1d'), search('site:apnews.com world when:1d')], 12),
 }
 LEAD_FEED = f"{BASE}?{TAIL}"  # Google News top stories
 
