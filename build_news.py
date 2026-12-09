@@ -5,6 +5,7 @@ Uses only Python's standard library and Google News RSS feeds, so there
 is nothing to install and no API key to manage.
 """
 import json
+import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -14,6 +15,13 @@ from zoneinfo import ZoneInfo
 
 BASE = "https://news.google.com/rss"
 TAIL = "hl=en-US&gl=US&ceid=US:en"
+
+
+# Stories Tucker doesn't need in the Denver section
+DENVER_SKIP = re.compile(r"council|mayor|johnston|election|candidate|legislat|lawmaker|governor|polis|ballot|campaign|democrat|republican|donor|"
+                         r"ordinance|zoning|budget|audit|ceo|board|nonprofit|lawsuit|court|judge|"
+                         r"broncos|nuggets|avalanche|\bavs\b|rockies|rapids|buffs|\bcu\b|jokic|payton|bo nix|nfl|nba|nhl|mlb|mls|"
+                         r"shooting|shot|killed|murder|homicide|arrest|police|crash|dies|died|death|stabb|charged|sentenced|suspect|fire kills", re.I)
 
 
 def search(q):
@@ -39,9 +47,9 @@ SECTIONS = {
     "patriots": ([search('"New England Patriots" site:bostonglobe.com when:3d'), search('"New England Patriots" when:2d')], 3),
     "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
     "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
-    # Jenna's Denver: lighter local news first (Denverite), then the Post and everything else
-    "denver":   ([search('site:denverite.com when:3d'), search('site:denverpost.com Denver when:2d'),
-                  search('Denver when:2d')], 4),
+    # Jenna's Denver Update: top general-interest stories (politics, sports, crime and niche news filtered out below)
+    "denver":   ([search('Denver (restaurant OR opens OR snow OR weather OR zoo OR museum OR festival OR "things to do" OR mountains OR ski OR holiday) when:3d'),
+                  search('site:9news.com Denver when:2d'), search('site:denverpost.com Denver when:2d')], 3),
     # Top stories (the lead is taken out first), topped up with Washington news
     "nation":   ([f"{BASE}?{TAIL}", search('Congress OR "White House" OR "Supreme Court" OR Senate when:1d')], 20),
     "world":    ([search('Ukraine OR China OR Europe OR "Middle East" OR "United Nations" when:1d'),
@@ -192,10 +200,28 @@ def book_covers():
         try:
             docs = get_json(f"https://openlibrary.org/search.json?{q}").get("docs", [])
             cid = next((d["cover_i"] for d in docs if d.get("cover_i")), None)
-            covers[title] = f"https://covers.openlibrary.org/b/id/{cid}-L.jpg" if cid else ""
+            covers[title] = f"https://covers.openlibrary.org/b/id/{cid}-L.jpg?default=false" if cid else ""
         except Exception as e:
             print(f"cover for {title} failed:", e)
-    return covers
+    # Keep a copy of each cover next to the paper, so it loads instantly (Open Library's image server is slow)
+    os.makedirs("covers", exist_ok=True)
+    local = {}
+    for title, url in covers.items():
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        path = f"covers/{slug}.jpg"
+        if not os.path.exists(path) and url.startswith("https://covers.openlibrary.org/"):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (TuckerTimes)"})
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    data = r.read()
+                if len(data) > 2000:
+                    with open(path, "wb") as f:
+                        f.write(data)
+            except Exception as e:
+                print(f"cover download for {title} failed:", e)
+        if os.path.exists(path):
+            local[title] = path
+    return covers, local
 
 
 def get_json(url):
@@ -296,6 +322,8 @@ def main():
                 pool += fetch(url)
             except Exception as e:
                 print(f"{name} feed failed:", e)
+        if name == "denver":
+            pool = [s for s in pool if not DENVER_SKIP.search(s["title"])]
         sections[name] = fresh(pool, n)
 
     # If almost everything failed, keep yesterday's paper instead of printing a blank one
@@ -329,7 +357,7 @@ def main():
     standings = safe("standings", atlantic_standings) or []
     rosenfelt = safe("rosenfelt", latest_rosenfelt, int(today_et[:4]))
     joke = safe("joke", dad_joke, today_et)
-    covers = safe("covers", book_covers) or {}
+    covers, local_covers = safe("covers", book_covers) or ({}, {})
 
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
@@ -339,6 +367,7 @@ def main():
         "rosenfelt": rosenfelt,
         "joke": joke,
         "covers": covers,
+        "cover_files": local_covers,
         "games": games,
         "lead": lead,
         "sections": sections,
