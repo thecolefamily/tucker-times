@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Tucker Times</title>
-<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a countdown to Jenna’s next visit, the distance to Jenna, a daily weather face-off, a Denver news, history and weather update, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, and a daily cribbage hand-counting puzzle with a tip of the day. Resembles a printed morning paper with a games page.">
+<meta name="claude:search" content="A personal daily newspaper styled like a classic broadsheet front page, with a blackletter masthead, columns of hometown, regional, Boston sports, hockey, national and world headlines, a fact of the day, an American history column, a countdown to Jenna’s next visit, the distance to Jenna, a daily weather face-off, a Denver news, history and weather update, family birthdays, a boating forecast for the day and week, a dog photo of the day, a video of the day, a book of the week, Bruins standings, Boston sports history, a dad joke, tide times, a weekend cribbage discard puzzle, a daily cribbage hand-counting puzzle with a tip of the day, and a wrapped Christmas present to open. On a first visit the page is covered in wrapping paper with a bow and a gift tag to tap. Resembles a printed morning paper with a games page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Tucker Times">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Grenze+Gotisch:wght@700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a proud small-town morning paper, warm and a little wry, made for one reader.
    IDEA: the front page of a real broadsheet: masthead, ears, rules, columns, boxed features, a games page.
@@ -29,8 +29,65 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem('tt-unwrapped'))document.documentElement.classList.add('unwrapped')}catch(e){}</script>
 </head>
 <body>
+<style>
+/* First-visit wrapping paper: covers the whole paper until the gift tag is tapped */
+html:not(.unwrapped) body{overflow:hidden}
+.unwrapped #wrap{display:none}
+#wrap{position:fixed;inset:0;z-index:1000;overflow:hidden;display:grid;place-items:center}
+#wrap .half{position:absolute;top:0;bottom:0;width:50.5%;background-color:#a91d2d;
+  background-image:radial-gradient(circle at 25% 25%,#ffffff2e 0 3px,transparent 4px),radial-gradient(circle at 75% 75%,#f0d27a40 0 3px,transparent 4px),repeating-linear-gradient(45deg,#ffffff0d 0 14px,transparent 14px 28px);
+  background-size:56px 56px,56px 56px,auto;transition:transform 1s cubic-bezier(.6,0,.3,1)}
+#wrap .half.l{left:0;box-shadow:inset -10px 0 18px -12px #0006}#wrap .half.r{right:0}
+#wrap .rib{position:absolute;background:linear-gradient(90deg,#c9a24a,#f2d98a 45%,#e9c46a 55%,#b88f37);box-shadow:0 0 10px #0004;transition:transform .8s cubic-bezier(.6,0,.3,1),opacity .6s}
+#wrap .rib.v{top:0;bottom:0;left:50%;width:clamp(56px,9vw,90px);transform:translateX(-50%)}
+#wrap .rib.h{left:0;right:0;top:50%;height:clamp(56px,9vw,90px);transform:translateY(-50%);background:linear-gradient(180deg,#c9a24a,#f2d98a 45%,#e9c46a 55%,#b88f37)}
+#wrap .xmas{position:absolute;top:max(5vh,24px);left:0;right:0;text-align:center;margin:0;padding:0 16px;font-family:"Grenze Gotisch","UnifrakturMaguntia",serif;font-weight:700;font-size:clamp(46px,10vw,104px);line-height:1;color:#fbf3dc;text-shadow:0 3px 0 #6d0f19,0 8px 22px #0007;transition:opacity .5s}
+#wrap .bow{position:absolute;left:50%;top:50%;width:clamp(240px,46vw,420px);transform:translate(-50%,-62%);filter:drop-shadow(0 10px 14px #0006);transition:transform .8s cubic-bezier(.5,-.3,.3,1),opacity .6s .1s;pointer-events:none}
+#wrap .tagbtn{position:relative;z-index:2;margin-top:clamp(150px,24vw,240px);background:none;border:0;padding:0;cursor:pointer;transform:rotate(-6deg);transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite;transition:opacity .4s}
+#wrap .tagbtn:focus-visible{outline:3px solid #fff;outline-offset:6px}
+#wrap .tag{display:block;width:clamp(200px,34vw,280px);padding:26px 22px 22px 46px;background:#f7ecd2;color:#3a2a17;text-align:left;
+  clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);box-shadow:0 10px 24px #0005;font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-size:clamp(30px,5vw,40px);line-height:1.15}
+#wrap .tag::before{content:"";position:absolute;left:24px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#a91d2d;box-shadow:inset 0 2px 3px #0006}
+#wrap .tag small{display:block;font:italic 14px "Source Serif 4",serif;color:#7a6446;margin-top:10px}
+#wrap .string{position:absolute;left:31px;top:50%;width:2px;height:clamp(150px,24vw,240px);background:#7a5a2a;transform-origin:top;transform:translateY(-100%) rotate(28deg)}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-2deg)}}
+#wrap.go .tagbtn{opacity:0;animation:none}
+#wrap.go .bow{transform:translate(-50%,-160%) scale(1.15) rotate(-12deg);opacity:0}
+#wrap.go .rib.v{transform:translate(-50%,-105%)}#wrap.go .rib.h{transform:translate(105%,-50%)}
+#wrap.go .xmas{opacity:0}
+#wrap.go .half.l{transform:translateX(-102%)}#wrap.go .half.r{transform:translateX(102%)}
+@media (prefers-reduced-motion:reduce){#wrap .tagbtn{animation:none}#wrap *{transition-duration:.01s!important}}
+</style>
+<div id="wrap" role="dialog" aria-modal="true" aria-label="A present for Dad">
+  <div class="half l"></div><div class="half r"></div>
+  <div class="rib v"></div><div class="rib h"></div>
+  <p class="xmas">Merry Christmas</p>
+  <svg class="bow" viewBox="0 0 300 200" aria-hidden="true">
+    <defs><linearGradient id="bowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".55" stop-color="#e9c46a"/><stop offset="1" stop-color="#b88f37"/></linearGradient></defs>
+    <path d="M150 112 L112 190 L132 188 L142 200 L150 124 Z" fill="#c9a24a"/>
+    <path d="M150 112 L188 190 L168 188 L158 200 L150 124 Z" fill="#b88f37"/>
+    <path d="M150 106 C 118 40, 26 18, 22 74 C 18 126, 96 132, 150 112 Z" fill="url(#bowg)" stroke="#9c7a2c" stroke-width="3"/>
+    <path d="M150 106 C 182 40, 274 18, 278 74 C 282 126, 204 132, 150 112 Z" fill="url(#bowg)" stroke="#9c7a2c" stroke-width="3"/>
+    <path d="M142 104 C 112 66, 62 56, 52 80" fill="none" stroke="#9c7a2c" stroke-width="3" opacity=".55"/>
+    <path d="M158 104 C 188 66, 238 56, 248 80" fill="none" stroke="#9c7a2c" stroke-width="3" opacity=".55"/>
+    <ellipse cx="150" cy="108" rx="24" ry="20" fill="url(#bowg)" stroke="#9c7a2c" stroke-width="3"/>
+  </svg>
+  <button class="tagbtn" id="tagbtn" aria-label="To Dad, love Jenna. Tap to open your present.">
+    <span class="string" aria-hidden="true"></span>
+    <span class="tag">To: Dad<br>Love: Jenna<small>Tap the tag to open</small></span>
+  </button>
+</div>
+<script>
+{const w=document.getElementById('wrap');
+ document.getElementById('tagbtn').addEventListener('click',()=>{
+   w.classList.add('go');try{localStorage.setItem('tt-unwrapped','1')}catch(e){}
+   setTimeout(()=>{document.documentElement.classList.add('unwrapped');w.remove()},1100);
+ });}
+</script>
+
 <div class="paper">
 
 <style>
@@ -318,6 +375,29 @@ footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:10px;font-si
   <div><p class="kicker">Weekend game</p><h2>The Weekend Discard</h2><p class="how">You’re dealt six. Tap the two you’d throw to the crib, then see how your four-card keep stacks up. Keeps are scored by their average hand points over every possible cut card.</p></div>
   <div><div class="table"><div><div class="lbl">Your six cards</div><div class="hand" id="six"></div></div></div>
     <div class="ans"><button id="dthrow" disabled>Throw these two</button><button class="alt" id="dbest">Show the best keeps</button></div><div id="dres" aria-live="polite"></div></div>
+</section>
+
+<style>
+.gift{border-top:4px solid var(--rule);margin-top:30px;padding:22px 0 6px;text-align:center}
+.gift h2{font-size:clamp(28px,3.6vw,38px);font-weight:900}
+.gift .how{margin:6px auto 0;max-width:46ch}
+.present{display:block;margin:18px auto 0;background:none;border:0;padding:8px;cursor:pointer;width:min(240px,70vw)}
+.present svg{display:block;width:100%;height:auto;overflow:visible}
+.present .lid{transform-box:fill-box;transform-origin:20% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .5s .35s}
+.present:hover .lid,.present:focus-visible .lid{transform:translateY(-6px) rotate(-3deg)}
+.present.open .lid{transform:translate(-30px,-90px) rotate(-28deg);opacity:0}
+.present.open .box{transition:opacity .4s .5s;opacity:0}
+.present .gtag{font:italic 15px "Source Serif 4",serif;color:var(--soft);margin-top:8px;display:block}
+.tt{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;min-height:54px;padding:0 26px;background:var(--red);color:#fff;text-decoration:none;font-family:"Playfair Display",serif;font-weight:700;font-size:20px;border-radius:4px;box-shadow:0 4px 0 #0003}
+.tt:hover{filter:brightness(1.08)}
+.reveal{animation:rise .6s .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.gnote{font-style:italic;color:var(--soft);margin:12px 0 0;font-size:15px}
+</style>
+<section class="gift" id="gift">
+  <p class="kicker">From Jenna</p>
+  <h2 id="giftTitle">A Present for You</h2>
+  <div id="giftBody"></div>
 </section>
 
 <footer>Printed with love for Tucker · Headlines link to their original newspapers</footer>
@@ -903,6 +983,41 @@ function scoreHand(hand,cut){
   $('dbest').addEventListener('click',()=>show(null));
 })();
 
+
+
+/* ---- Christmas present: wrapped until opened (or until Dec 26), then the TikTok button stays for good ---- */
+(()=>{
+  const URL='https://www.tiktok.com/t/ZP95s5ojtaj8Y-KyUvY/';
+  const afterXmas=now>=new Date(2026,11,26);
+  let opened=false;try{opened=localStorage.getItem('tt-gift-open')==='1'}catch(e){}
+  const button=(anim)=>`<a class="tt${anim?' reveal':''}" href="${URL}" target="_blank" rel="noopener">Watch your TikTok collection</a><p class="gnote${anim?' reveal':''}">Months of videos, saved up just for you. Love, Jenna</p>`;
+  if(afterXmas||opened){$('giftTitle').textContent='Your TikTok Collection from Jenna';$('giftBody').innerHTML=button(false);return}
+  $('giftBody').innerHTML=`<p class="how">Tap the present to open it.</p>
+   <button class="present" id="present" aria-label="Open your present from Jenna">
+    <svg viewBox="0 0 200 190" aria-hidden="true">
+     <g class="box">
+      <rect x="22" y="78" width="156" height="104" rx="4" fill="#b3202f"/>
+      <rect x="22" y="78" width="156" height="104" rx="4" fill="url(#shade)"/>
+      <rect x="91" y="78" width="18" height="104" fill="#e9c46a"/>
+      <rect x="22" y="78" width="156" height="10" fill="#000" opacity=".18"/>
+     </g>
+     <g class="lid">
+      <rect x="12" y="56" width="176" height="28" rx="4" fill="#c8283a"/>
+      <rect x="91" y="56" width="18" height="28" fill="#f0d27a"/>
+      <path d="M100 56 C 78 20, 44 26, 58 46 C 66 56, 88 56, 100 56 Z" fill="#e9c46a" stroke="#b8902f" stroke-width="2"/>
+      <path d="M100 56 C 122 20, 156 26, 142 46 C 134 56, 112 56, 100 56 Z" fill="#e9c46a" stroke="#b8902f" stroke-width="2"/>
+      <circle cx="100" cy="54" r="8" fill="#f0d27a" stroke="#b8902f" stroke-width="2"/>
+     </g>
+     <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+    </svg>
+    <span class="gtag">To: Tucker · From: Jenna</span>
+   </button>`;
+  $('present').addEventListener('click',()=>{
+    const pr=$('present');pr.classList.add('open');pr.disabled=true;
+    try{localStorage.setItem('tt-gift-open','1')}catch(e){}
+    setTimeout(()=>{$('giftBody').innerHTML=button(true);$('giftTitle').textContent='Merry Christmas, Dad!'},850);
+  });
+})();
 
 }
 </script>
