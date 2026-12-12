@@ -720,22 +720,27 @@ const DENVER_HIST=[
   $('dhist').innerHTML=`<h3>${hits.length?'This day in Denver history':'From Denver’s history'}</h3><p class="bshd">${MONTHS[m-1]} ${d}, ${e[1]}</p><p class="bsht">${esc(e[2])}</p>`;
 })();
 
-/* ---- Ringo photo of the day, from the shared "ringo" folder on GitHub ---- */
+/* ---- Ringo photo of the day, from the "ringo-photos" repository on GitHub (photos loose or in folders) ---- */
 (async()=>{try{
+  const API='https://api.github.com/repos/thecolefamily/ringo-photos/contents/';
   const key=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
-  let list=null;try{list=JSON.parse(localStorage.getItem('tt-ringo')||'null')}catch(e){}
-  if(!list||list.d!==key){
-    const r=await fetch('https://api.github.com/repos/thecolefamily/ringo/contents/photos');if(!r.ok)return;
-    const j=await r.json();
-    list={d:key,f:j.filter(f=>f.type==='file'&&/\.(jpe?g|png|webp|gif)$/i.test(f.name)&&/^https:\/\//.test(f.download_url)).map(f=>[f.name,f.download_url])};
-    try{localStorage.setItem('tt-ringo',JSON.stringify(list))}catch(e){}
+  const isPic=f=>f.type==='file'&&/\.(jpe?g|png|webp|gif)$/i.test(f.name)&&/^https:\/\//.test(f.download_url||'');
+  let list=null;try{list=JSON.parse(localStorage.getItem('tt-ringo2')||'null')}catch(e){}
+  if(!list||list.d!==key||!list.f.length){
+    const r=await fetch(API);if(!r.ok)return;const top=await r.json();if(!Array.isArray(top))return;
+    let files=top.filter(isPic);
+    for(const d of top.filter(x=>x.type==='dir').slice(0,5)){
+      try{const rr=await fetch(API+encodeURIComponent(d.name));if(rr.ok){const inner=await rr.json();if(Array.isArray(inner))files=files.concat(inner.filter(isPic))}}catch(e){}
+    }
+    list={d:key,f:files.map(f=>[f.name,f.download_url])};
+    if(list.f.length){try{localStorage.setItem('tt-ringo2',JSON.stringify(list))}catch(e){}}
   }
   if(!list.f.length)return;
   const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
   const order=list.f.slice().sort((a,b)=>hash(a[0])-hash(b[0]));
   const [name,url]=order[((dayNum%order.length)+order.length)%order.length];
   const base=name.replace(/\.[^.]+$/,'');
-  const cap=/^(img|dsc|pxl|photo|image|screenshot)[-_ ]?\d/i.test(base)||/^\d+$/.test(base)?'':base.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
+  const cap=/^(img|dsc|pxl|photo|image|screenshot)[-_ ]?\d/i.test(base)||/^[\d_ -]+$/.test(base)?'':base.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
   $('ringo').innerHTML=`<img src="${esc(url)}" alt="Ringo${cap?': '+esc(cap):''}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:''}`;
 }catch(e){}})();
 
