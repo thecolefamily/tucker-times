@@ -319,6 +319,9 @@ html:not(.unwrapped) body{overflow:hidden}
 @media(max-width:720px){.games{grid-template-columns:1fr}}
 .tides{font-size:14.5px;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
 .tides:empty{display:none}.tides b{font-weight:600}.tides span{color:var(--soft)}.tide{white-space:nowrap}.tide span{color:var(--soft)}
+.tlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tlinks a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--rule);font-size:13px;text-decoration:none;white-space:nowrap}
+.tlinks a.hl{background:var(--ink);color:var(--bg)}
 .wk2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:1px solid var(--rule)}
 .wk2>div{padding:10px 14px 12px}.wk2>div+div{border-left:1px solid var(--hair)}
 .wk2 h3{font-size:17px;margin-bottom:6px}
@@ -525,10 +528,19 @@ const ET={timeZone:'America/New_York'};
 const gameLine=g=>{const d=new Date(g.date);
  return `<div class="gm"><b>${esc(d.toLocaleDateString('en-US',{...ET,weekday:'short',month:'numeric',day:'numeric'}))} · ${esc(d.toLocaleTimeString('en-US',{...ET,hour:'numeric',minute:'2-digit'}))}</b> ${g.home?'vs.':'at'} ${esc(g.opp)}<br><span>${esc(g.city||g.venue||'')}${g.tv?' · '+esc(g.tv):''}</span></div>`};
 function renderGames(list){
+ /* Highlights pages, official apps (App Store pages show an Open button when the app is installed) and NBC Sports Boston */
+ const LINKS={
+  'Bruins':{hl:'https://www.nhl.com/bruins/video',app:'https://apps.apple.com/app/id1491383648',nbc:'https://www.nbcsportsboston.com/nhl/boston-bruins/'},
+  'Celtics':{hl:'https://www.nba.com/celtics/video',app:'https://apps.apple.com/app/id577818612',nbc:'https://www.nbcsportsboston.com/nba/boston-celtics/'},
+  'Patriots':{hl:'https://www.patriots.com/video',app:'https://apps.apple.com/app/id550269821',nbc:'https://www.nbcsportsboston.com/nfl/new-england-patriots/'},
+  'Red Sox':{hl:'https://www.mlb.com/redsox/video',nbc:'https://www.nbcsportsboston.com/mlb/boston-red-sox/'}
+ };
+ const lk=(u,t,cls)=>`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+ const links=n=>{const L=LINKS[n];if(!L)return'';return `<div class="tlinks">${lk(L.hl,'Highlights','hl')}${L.app?lk(L.app,'Open app','ap'):''}${lk(L.nbc,'NBC Sports Boston','ap')}</div>`};
  $('teams').innerHTML=(list||[]).map(t=>{
   const L=t.last,last=L?`<p class="last"><span class="wl${L.won?' w':''}">${L.won?'W':'L'} ${esc(L.us)}–${esc(L.them)}</span> ${L.home?'vs.':'at'} ${esc(L.opp)}${L.detail&&L.detail!=='Final'?' ('+esc(L.detail)+')':''}</p>`:'';
   const nx=(t.next||[]).slice(0,3).map(gameLine).join('');
-  return `<div class="tm"><h3>${esc(t.team)}${t.sample?'<span class="tag">sample</span>':''}</h3>${last}${nx||`<p class="gm"><span>${L?'No games in the next seven days.':'Offseason. Back soon.'}</span></p>`}</div>`}).join('');
+  return `<div class="tm"><h3>${esc(t.team)}${t.sample?'<span class="tag">sample</span>':''}</h3>${last}${nx||`<p class="gm"><span>${L?'No games in the next seven days.':'Offseason. Back soon.'}</span></p>`}${links(t.team)}</div>`}).join('');
 }
 /* The front page fills its left column with extra national stories so it lines up with the right column */
 let ALSO=3;

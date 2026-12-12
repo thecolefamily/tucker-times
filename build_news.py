@@ -36,25 +36,58 @@ def topic(name):
 # With a list, earlier feeds fill first: Boston teams pull from the Globe
 # (Tucker subscribes) and top up from everywhere else.
 SECTIONS = {
-    "nsb":      ([search('"New Smyrna Beach" when:7d'), search('"Volusia County" OR Edgewater OR "Port Orange" when:4d'),
-                  search('site:news-journalonline.com when:3d')], 5),
-    "oob":      (search('"Old Orchard Beach" OR Saco OR Biddeford OR Scarborough when:7d'), 5),
-    "florida":  (search('"Central Florida" OR Orlando OR Daytona OR "Space Coast" when:2d'), 5),
-    "maine":    (search('Maine OR "New Hampshire" OR Massachusetts site:pressherald.com OR site:bostonglobe.com when:2d'), 5),
-    "bruins":   ([search('"Boston Bruins" site:bostonglobe.com when:3d'), search('"Boston Bruins" when:2d')], 5),
-    "nhl":      (search('NHL when:1d -Bruins'), 4),
-    "celtics":  ([search('"Boston Celtics" site:bostonglobe.com when:3d'), search('"Boston Celtics" when:2d')], 3),
-    "patriots": ([search('"New England Patriots" site:bostonglobe.com when:3d'), search('"New England Patriots" when:2d')], 3),
-    "redsox":   ([search('"Boston Red Sox" site:bostonglobe.com when:4d'), search('"Boston Red Sox" when:3d')], 3),
-    "golf":     (search('"PGA Tour" OR golf when:2d'), 3),
-    # Jenna's Denver Update: top general-interest stories (politics, sports, crime and niche news filtered out below)
+    # Hometowns: free local TV, radio and community sites first (the local newspapers have paywalls)
+    "nsb":      ([search('"New Smyrna Beach" when:7d'), search('site:wesh.com Volusia when:4d'), search('site:clickorlando.com Volusia when:4d'),
+                  search('"Volusia County" OR Edgewater OR "Port Orange" when:4d')], 5),
+    "oob":      ([search('"Old Orchard Beach" OR Saco OR Biddeford OR Scarborough when:7d'), search('site:wmtw.com when:3d'),
+                  search('site:newscentermaine.com when:3d')], 5),
+    "florida":  ([search('site:wesh.com when:2d'), search('site:clickorlando.com when:2d'), search('site:mynews13.com when:2d'),
+                  search('"Central Florida" OR Orlando OR Daytona OR "Space Coast" when:2d')], 5),
+    "maine":    ([search('site:wmtw.com when:2d'), search('site:newscentermaine.com when:2d'), search('site:mainepublic.org when:3d'),
+                  search('site:wcvb.com when:2d'), search('site:nbcboston.com when:2d')], 5),
+    # Boston teams: NBC Sports Boston first, then other free sources
+    "bruins":   ([search('site:nbcsportsboston.com Bruins when:3d'), search('"Boston Bruins" when:2d')], 5),
+    "nhl":      ([search('site:nhl.com when:1d -Bruins'), search('NHL when:1d -Bruins')], 4),
+    "celtics":  ([search('site:nbcsportsboston.com Celtics when:3d'), search('"Boston Celtics" when:2d')], 3),
+    "patriots": ([search('site:nbcsportsboston.com Patriots when:3d'), search('"New England Patriots" when:2d')], 3),
+    "redsox":   ([search('site:nbcsportsboston.com "Red Sox" when:5d'), search('"Boston Red Sox" when:3d')], 3),
+    "golf":     ([search('site:pgatour.com when:3d'), search('"PGA Tour" OR golf when:2d')], 3),
+    # Jenna's Denver Update: free Denver outlets; politics, sports, crime and niche news filtered out below
     "denver":   ([search('Denver (restaurant OR opens OR snow OR weather OR zoo OR museum OR festival OR "things to do" OR mountains OR ski OR holiday) when:3d'),
-                  search('site:9news.com Denver when:2d'), search('site:denverpost.com Denver when:2d')], 3),
-    # Top stories (the lead is taken out first), topped up with Washington news
-    "nation":   ([f"{BASE}?{TAIL}", search('Congress OR "White House" OR "Supreme Court" OR Senate when:1d')], 20),
-    "world":    ([search('Ukraine OR China OR Europe OR "Middle East" OR "United Nations" when:1d'),
-                  search('site:bbc.com world when:1d'), search('site:apnews.com world when:1d')], 12),
+                  search('site:9news.com Denver when:2d'), search('site:denverite.com when:3d'), search('site:denver7.com when:2d')], 3),
+    # Nation and world: straight-news wire services and public broadcasters only (see NEUTRAL below)
+    "nation":   ([search('site:apnews.com politics when:1d'), search('site:apnews.com "U.S." when:1d'), search('site:npr.org politics when:1d'),
+                  search('site:pbs.org newshour when:2d'), f"{BASE}?{TAIL}"], 20),
+    "world":    ([search('site:apnews.com world when:1d'), search('site:bbc.com world when:1d'), search('site:npr.org world when:1d')], 12),
 }
+
+# Sites with paywalls: never linked, since Tucker can't read them
+PAYWALLED = {
+    "bostonglobe.com", "bostonherald.com", "nytimes.com", "wsj.com", "washingtonpost.com", "bloomberg.com", "theathletic.com",
+    "ft.com", "economist.com", "theatlantic.com", "newyorker.com", "latimes.com", "businessinsider.com", "barrons.com",
+    "pressherald.com", "centralmaine.com", "sunjournal.com", "bangordailynews.com", "news-journalonline.com",
+    "orlandosentinel.com", "floridatoday.com", "tampabay.com", "sun-sentinel.com", "denverpost.com", "denvergazette.com",
+    "seattletimes.com", "chicagotribune.com", "theinformation.com",
+}
+# For national and world news: straight-news wires and public broadcasters, no opinion outlets on either side
+NEUTRAL = {"apnews.com", "npr.org", "pbs.org", "bbc.com", "bbc.co.uk", "abcnews.go.com", "cbsnews.com", "nbcnews.com", "upi.com", "csmonitor.com"}
+OPINION = re.compile(r"\b(opinion|op-ed|editorial|column|analysis:|commentary)\b", re.I)
+
+
+def domain(url):
+    host = urllib.parse.urlparse(url or "").netloc.lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def allowed(story, neutral_only=False):
+    d = story.get("domain", "")
+    if any(d == p or d.endswith("." + p) for p in PAYWALLED):
+        return False
+    if OPINION.search(story["title"]):
+        return False
+    if neutral_only and not any(d == n or d.endswith("." + n) for n in NEUTRAL):
+        return False
+    return True
 LEAD_FEED = f"{BASE}?{TAIL}"  # Google News top stories
 
 # Boston teams for "This Week in Boston Sports" (ESPN's public schedule feed)
@@ -284,12 +317,14 @@ def fetch(url):
     for it in root.iter("item"):
         title = (it.findtext("title") or "").strip()
         source = (it.findtext("source") or "").strip()
+        src_el = it.find("source")
+        src_url = src_el.get("url", "") if src_el is not None else ""
         # Google adds " - Source Name" to the end of each headline
         if source and title.endswith(" - " + source):
             title = title[: -len(" - " + source)]
         link = (it.findtext("link") or "").strip()
         if title and link.startswith("https://"):
-            items.append({"title": title, "source": source or "News", "url": link})
+            items.append({"title": title, "source": source or "News", "url": link, "domain": domain(src_url)})
     return items
 
 
@@ -309,7 +344,9 @@ def main():
         return out
 
     try:
-        lead = fresh(fetch(LEAD_FEED), 1)[0]
+        # Lead story: the top Google News story from a neutral source, falling back to AP's latest
+        tops = [s for s in fetch(LEAD_FEED) + fetch(search('site:apnews.com when:1d')) if allowed(s, neutral_only=True)]
+        lead = fresh(tops, 1)[0]
     except Exception as e:
         print("lead failed:", e)
         lead = None
@@ -322,6 +359,7 @@ def main():
                 pool += fetch(url)
             except Exception as e:
                 print(f"{name} feed failed:", e)
+        pool = [s for s in pool if allowed(s, neutral_only=name in ("nation", "world"))]
         if name == "denver":
             pool = [s for s in pool if not DENVER_SKIP.search(s["title"])]
         sections[name] = fresh(pool, n)
