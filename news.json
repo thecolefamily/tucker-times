@@ -1,34 +1,8 @@
 {
- "updated": "2026-12-23T17:11:25.562408+00:00",
- "video": {
-  "id": "vHHBcLBImuU",
-  "title": "I Probably Shouldn't be Married | Drew Thomas | Dry Bar Full Special",
-  "channel": "Dry Bar Comedy",
-  "category": "Stand-up comedy",
-  "date": "2026-12-23"
- },
+ "updated": "2026-12-24T07:41:54.590563+00:00",
+ "video": null,
  "tides": {
   "fl": [
-   {
-    "t": "2026-12-23 01:09",
-    "v": "-0.291",
-    "type": "L"
-   },
-   {
-    "t": "2026-12-23 07:45",
-    "v": "3.378",
-    "type": "H"
-   },
-   {
-    "t": "2026-12-23 14:21",
-    "v": "0.042",
-    "type": "L"
-   },
-   {
-    "t": "2026-12-23 19:56",
-    "v": "2.321",
-    "type": "H"
-   },
    {
     "t": "2026-12-24 02:06",
     "v": "-0.346",
@@ -48,29 +22,29 @@
     "t": "2026-12-24 20:53",
     "v": "2.4",
     "type": "H"
+   },
+   {
+    "t": "2026-12-25 03:02",
+    "v": "-0.344",
+    "type": "L"
+   },
+   {
+    "t": "2026-12-25 09:32",
+    "v": "3.368",
+    "type": "H"
+   },
+   {
+    "t": "2026-12-25 16:02",
+    "v": "-0.084",
+    "type": "L"
+   },
+   {
+    "t": "2026-12-25 21:51",
+    "v": "2.471",
+    "type": "H"
    }
   ],
   "me": [
-   {
-    "t": "2026-12-23 03:19",
-    "v": "0.036",
-    "type": "L"
-   },
-   {
-    "t": "2026-12-23 09:35",
-    "v": "11.216",
-    "type": "H"
-   },
-   {
-    "t": "2026-12-23 16:07",
-    "v": "-1.369",
-    "type": "L"
-   },
-   {
-    "t": "2026-12-23 22:21",
-    "v": "9.47",
-    "type": "H"
-   },
    {
     "t": "2026-12-24 04:12",
     "v": "-0.234",
@@ -90,6 +64,21 @@
     "t": "2026-12-24 23:15",
     "v": "9.68",
     "type": "H"
+   },
+   {
+    "t": "2026-12-25 05:07",
+    "v": "-0.405",
+    "type": "L"
+   },
+   {
+    "t": "2026-12-25 11:24",
+    "v": "11.589",
+    "type": "H"
+   },
+   {
+    "t": "2026-12-25 17:53",
+    "v": "-1.705",
+    "type": "L"
    }
   ]
  },
@@ -172,8 +161,8 @@
   "year": 2026
  },
  "joke": {
-  "text": "It's difficult to say what my wife does, she sells sea shells by the sea shore.",
-  "date": "2026-12-23"
+  "text": "I used to be a banker, but I lost interest.",
+  "date": "2026-12-24"
  },
  "covers": {
   "Grant": "https://covers.openlibrary.org/b/id/11521312-L.jpg",
@@ -315,38 +304,38 @@
      "us": null,
      "them": null,
      "won": null
+    },
+    {
+     "date": "2026-12-31T00:30:00+00:00",
+     "home": true,
+     "opp": "Oilers",
+     "venue": "TD Garden",
+     "city": "Boston, MA",
+     "tv": "NESN",
+     "done": false,
+     "detail": "12/30 - 7:30 PM EST",
+     "us": null,
+     "them": null,
+     "won": null
     }
    ]
   },
   {
    "team": "Celtics",
    "last": {
-    "date": "2026-12-21T01:00:00+00:00",
+    "date": "2026-12-24T00:30:00+00:00",
     "home": true,
-    "opp": "Pistons",
+    "opp": "Trail Blazers",
     "venue": "TD Garden",
     "city": "Boston, MA",
     "tv": null,
     "done": true,
-    "detail": "Final",
-    "us": "118",
-    "them": "115",
+    "detail": "Final/OT",
+    "us": "107",
+    "them": "104",
     "won": true
    },
    "next": [
-    {
-     "date": "2026-12-24T00:30:00+00:00",
-     "home": true,
-     "opp": "Trail Blazers",
-     "venue": "TD Garden",
-     "city": "Boston, MA",
-     "tv": null,
-     "done": false,
-     "detail": "12/23 - 7:30 PM EST",
-     "us": null,
-     "them": null,
-     "won": null
-    },
     {
      "date": "2026-12-25T19:30:00+00:00",
      "home": true,
@@ -369,6 +358,19 @@
      "tv": "NBC",
      "done": false,
      "detail": "12/28 - 8:00 PM EST",
+     "us": null,
+     "them": null,
+     "won": null
+    },
+    {
+     "date": "2026-12-31T01:00:00+00:00",
+     "home": false,
+     "opp": "Bulls",
+     "venue": "United Center",
+     "city": "Chicago, IL",
+     "tv": null,
+     "done": false,
+     "detail": "12/30 - 8:00 PM EST",
      "us": null,
      "them": null,
      "won": null
@@ -413,10 +415,10 @@
   }
  ],
  "lead": {
-  "title": "Christmas storm snarls holiday travel with deadly tornadoes and blizzards",
-  "source": "NBC News",
-  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3ZXU3pyZWxldlAyMHVJQ1F5Z0tGSW1Kby1jZFROeUJFRHZlSTlnWE1lS3VyMDJfeV9oY29jR1lodFl0U1R1cklDUjkzZHFDUGlpSW5waXF5R3FOS2lmbU1HenBfTEhfRTA3SS1yZkVDbjNnNjRfN0dQZXg5S1lZdDdsM3VnVWN3S3Q5RnliYjRheDZXS05CUEVKbFNqajhQblRGampocTVfNkd4dlVDUlhnZXU?oc=5",
-  "domain": "nbcnews.com",
+  "title": "Christmas Eve storm could break all-time winter rain records. Here's the latest Boston weather forecast.",
+  "source": "CBS News",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRFlSQWJyTlQ1dGwwRmpzb0RFQ05vQ2lqc2ZzVHRldkpsX0kxV09PRDFBVjV2alNSNGZzX1MxUlRpTU1Yc203enhjN1htQVZzQkdTSUtWMFJVQjBLaGcwZ1dqU0JxNWVBbHN4VlktWUZKUjRIT2JLZi00bUIwdDNiWDlkQVE?oc=5",
+  "domain": "cbsnews.com",
   "kicker": "Top Story"
  },
  "sections": {
@@ -440,16 +442,16 @@
     "domain": "surfline.com"
    },
    {
-    "title": "New Smyrna Beach vs DeLand Boys Basketball - Jan 22, 2027",
-    "source": "Sports Illustrated",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTUJZODJaTTdzUUlyc1d4MnEyZUx6aXpKUTJLME1LMHZZN1pCUHpVaXY3X3IwUzh3aldOMHlMb0ZMYlloaU94dGJWcVc0aDBOQ2h1OG52WGthRjc0QVlTNkJ0SWlVTDR4V1hKU2IwOFpPN2pWMTZEVlF2dHdLTHZ4TjhJVktxaHpfWUNqcjJiOGRoWXZ5dERRZTlMajY?oc=5",
-    "domain": "si.com"
+    "title": "New Smyrna Beach prepares for beachside parking transition",
+    "source": "Hometown News Volusia",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZG1XSUU3U195SUNCRFcyQnVEV2hUMXNGMFNUYV9RWkV2dDdpRTZoMThwOWFJc2lWcDNzMGU5NWFXd1g3VGwtcnpldUJoUG1QaC1Oa2tTMmdwaXQ2OF81OXFfYWdxbElFbWpfMVBtdU95VWRxX2JjNExlOERJZEd2YWRMc190LTFLWEZVeUgyVHJEVFk2QWRDUC1MZU1kalNsN21Ra0pBU0VYTG45ZS1TdldXNUszMTlKeW5QX2dCcG55VGRrU2lyUlBGYm13ckI5Wm9pWGtCY1pLMXhFMWVEQlJQbjgxWjZiQXlR?oc=5",
+    "domain": "hometownnewsvolusia.com"
    },
    {
-    "title": "C.J. Gardner-Johnson Hired as DC at New Smyrna Beach HS After Bills Release",
-    "source": "Bleacher Report",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRVhVUUtyWUhQMlRrMlNPdXB2X0JWd3o1SkQwY21GNzBWdTZ5Mzl0SWxtTE9EdWtmdGJwMTZOQ3JjT1lrYUJ0c2FRV2F6X3A0ajZIWEdxVXJSQ1JQLWtrSkhDZUMya2VaV3Y0ZElHeWhDbjVLY2p0MkgtVDBDVm5LWUJDN3ptU1JvOHkzM0dvMnB4RFRHaklta1hfM1lFR21BVy0xNmU4blRIWHBXNkdaREtR?oc=5",
-    "domain": "bleacherreport.com"
+    "title": "520 S Peninsula Ave Apt 1D7, New Smyrna Beach, FL 32169",
+    "source": "Realtor.com",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaXg0YXNvRUlQbEY0MUk0UjlCY3JoS0tDRXByazVLSTRjWWFocnNQMDRhU3VFX3BjejgzWU9Oemk4bWZpSnZOdk5nOEFDM1FYRXpGOWU0dzhfY0pfeEtKWGtOYjk0VTFHcEpNWHVzdl9wWWhfbm5LTnVQMFpxTW9oc2RrMXczMllhMTVGQVRoNktVWmlHQkVvZGRtMk1mYncyelBDWXRYbTU3QQ?oc=5",
+    "domain": "realtor.com"
    }
   ],
   "oob": [
@@ -466,15 +468,9 @@
     "domain": "sacobaynews.com"
    },
    {
-    "title": "‘Bigger than me’: UNE student helps preserve Biddeford’s history for future generations",
-    "source": "University of New England in Maine",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8xcHN1eW9PaGk0dFhfTE9iTFZyeldZTXVWQkJzVzhaYWtFaDRERUZsa3dwSXJlVGlVd01PMGVFbi1PUkFBdUpuWHpXS3JUenZvUl8tdGhQLUwyNVBlbWcw?oc=5",
-    "domain": "une.edu"
-   },
-   {
-    "title": "UNE project aims to help Old Orchard Beach prepare for rising sea levels",
+    "title": "Biddeford safeguards memorial ahead of Christmas storm",
     "source": "newscentermaine.com",
-    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNdHZMRWdFbTM1TTVqUmhNTi1GOGpNU21MS2sxZm1FYzBXUW9NbHMwT25VOExpWFloNUx1SUo1azE2M0thc1phWTNNMjNfWWk2N0VxQzRYbDJIWkxJOThBNDZvVGxMRmd6VEJBaG1oeHhudlVpeGwyTkhZX3ZpRFZNc282dzhNRU9ZMjRXOFkwQklGOVpjNlFhVWxBUVdsUkYwYWtOM3U3Nl81b3o0ei1vdGtJT3QzQ2lpNUI1ZDRVU0xsVXE5RXNmRTQ4NFItbzRPb3RxYkZkeWp6UjRielpoX19TV25zel9laFlVaUhjOWlEbUpFME5yRDRUX05NQlEzZW5tNGMwaV8?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxONnZTUV9sV1ZPcmgyV2pPaUpQRkstMnhOYnNXcHNWX3BNaTFSTnJORWVmb0JSb3BBZ0ozWTlvdWg5M3Z4LTJYYUF3R1p0b1N1a0pQTi1OTmtCTGFNMVZLNTlqQnJjUjYzdFNNdEVjQ1g1M1FoMzNBUkNJOXpuaFk1RV9NNy1VUllYWEdYbC1JczdRWEM1QlRLVXVkNkhpV3pGbDRmWE5IajdqUjk4NFM3MWliX3pna3BLMGdfaE1PWXdLTFNXeDY0TEZ4NlRQSmQtX0tFQkY0TXB5QmhqbHFFNFNONG9wTW1XajJkRVZPUF9pdVlpT3hHRmg3RGl6Zw?oc=5",
     "domain": "newscentermaine.com"
    },
    {
@@ -482,9 +478,33 @@
     "source": "MS NOW",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMTJXRVdKcnlTWFFkU2sybXZvdWJESmt6QVExeDFUWGVieGJoVi1iTnFub3R6enlyZ0l1UGdfUTFzb25QejFzTExLTHgteXNYcFNFcjBfSXRJelYyZXplZlJqYTRTYjV1YnRMa0ZMZXF6Smtua1RLcF9Ta1ZYSEhTMFRRZDZIWWdQT29wbnY1Y2c1R3d5QkJmMg?oc=5",
     "domain": "ms.now"
+   },
+   {
+    "title": "Woodside ships first LNG cargo from Scarborough project",
+    "source": "Oil & Gas Journal",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWk5keWpXUnlkU29BYmE5bV8xMFdYTkJxQUVLQlJsX0RjdXRhdXdQRVYtTWNxNkYzX0g3ODlzaFJqWXRhQmZWbU1aNENhS0VSZXZ2V2F3UkVkX1AzckZlaE5GRkxHazFCWUhJOUJqNVRoNEhqNEVZVHFydlpYbGdnT1pNdjBKcmgxYmxhOVh3cFJtOW1ZQjgzN3VwZm96SnhIRENuUURTOC1lQmtWTHhpZWRMbHhKMHdTbXc?oc=5",
+    "domain": "ogj.com"
    }
   ],
   "florida": [
+   {
+    "title": "Universal Orlando addresses death of guest who rode The Incredible Hulk Coaster",
+    "source": "WESH",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNa2g4OVR3QVI5eU43eTh2NVN6dVdaMVZ2UFhJdEZ5RDg2d0dSSUlseUhaeHhNQlhUVURZX0VnVkhtTExlY2d2WEdQcG9MUUoyejIwRmxkaGlHSWdTVGpleHhyZjF5c092SUtkVjRLUDFLbExvZDRSajZ0SGtYTFlabWtpVGpBelk?oc=5",
+    "domain": "wesh.com"
+   },
+   {
+    "title": "19-year-old identified in fatal Edgewater Drive crash while home for the holidays",
+    "source": "WESH",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOd1htNnZvX1dUd0lRT2hfbFUxNnBpQW5fcmZIWS0tcHRLS0RLZjRiZWgxcFprRHlVd25yNndMa2RFV1V3Zmlfb3NlQzFweEh3WW4wT2R2VGo0WVU0OWl0UmdybVVtcVlaVGhGbFJTcU56ZVhCdHEwUWYtZzlUb3U3YlhoX2FOdFdrc2RwaC1SWWlqT1VDeGc?oc=5",
+    "domain": "wesh.com"
+   },
+   {
+    "title": "Woman caught on camera stealing Christmas tree outside Daytona Beach apartment",
+    "source": "WESH",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQblE3cThSNEk4VG9GZnFTdUhuTzF2cko5NkhnUzVaemFiUnpIcjZFTTJwT2NNaHNrNG03VTJEaWVBRS1CcW1hYWh3STJXbGxsdmdCSzJpcnVSZk5vemVUSXFIX25Pci0xQ013M05QZktHSTlPaXA5eEQwRGxfZkJUY2VvWVFaSm1pMlg4YzVNOUpjeXc?oc=5",
+    "domain": "wesh.com"
+   },
    {
     "title": "Bam Margera arrested in Ocala",
     "source": "WESH",
@@ -492,27 +512,9 @@
     "domain": "wesh.com"
    },
    {
-    "title": "Father mourns son killed in Orlando crash",
+    "title": "Rewatching 'Home Alone'? Here’s how much Kevin’s groceries would cost today",
     "source": "WESH",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOTUhvNVhqWHBnYXpzaUF6TWwxWlRrODFKc1Z1MEdSUnlrdWxoYmRuT0JlTkNaUWhSTHp4Zmc2b0ZyZ0dMTWdIM2c2dHpxV0luZWtQc2JVeXR6RVVVNkFRSFpuNGVNX1NBM1d1QzlfNS0xVmQzajhVTXpqZWFuYnZJQTl4MWdHZw?oc=5",
-    "domain": "wesh.com"
-   },
-   {
-    "title": "Clint Eastwood, legendary actor and director, dies at 96",
-    "source": "WESH",
-    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YdXc5T1pfWWRaNnp0NHROVFFzdUhjVXVhQXJreG1ocS1nQzVJWU44em1hSWIxQkdMWF9BMGNmbDJwVXRKMF9DVWlmLTNndGVzd29aYkR5TEN5OGxGdGt0VUpxN2NuWTR6VXFHeGlkZko?oc=5",
-    "domain": "wesh.com"
-   },
-   {
-    "title": "Marion County deputy arrested on drug and money laundering charges",
-    "source": "WESH",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVllqZERfQWVlWUhvV1UwN1dBemRraGxHQmlMcWlkUVM5WUowM0kyVHJVa3Z5eWZQdnlpQnBqWHR5bDg4Q0dtS1hpRGo5UWh2cGdUZnJyaEIyRDZSME1GOEprbHd6ZHB3M3F1eVJWVFQ4NE9vRXhGZUxjdXJlNkVVX0dQNThybXNLRkNXcmdrYVdycWc?oc=5",
-    "domain": "wesh.com"
-   },
-   {
-    "title": "See where older Americans make up the biggest share of Social Security",
-    "source": "WESH",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeGJ5YTJ4dVVGcWpPMm9sMjFPSnNZZnBfX2cyODNkSll4eVhfRkRLNmN3b1diT0JRU2c3V3piWGtIU1hSTl83OWRTMm1Fa0xEbWxiclJNN05TRlgySmRLSnkwUm40bGsxejdzZDlFWlVMUlQ3emtpVm1qRzJ4YWhtOWlzUzdvRnZaclE?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1vWFRSQ19GenlwdGphejAydlJsT1doV3o2WW1TaFhsbmw2RjYydmNJNmx0OHFfQ0N5d3YtVTJUQnN3cFF0N3M4X0RTZkNIdGRHOTFiOEEweEFZU3dtUGJGcFFna242Q3RleUYxd19Jc3ZydUJYTmQtanpnOGY?oc=5",
     "domain": "wesh.com"
    }
   ],
@@ -524,9 +526,15 @@
     "domain": "wmtw.com"
    },
    {
-    "title": "Heavy rain raises flood risk in Maine through Christmas Day",
+    "title": "Residents raise concerns over Satanic Temple flag outside Biddeford City Hall",
     "source": "WMTW",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSGpPSXhDUllRS2ROS0hPakNCX0RFcGExX3pxdk5Zb3pRR0FGT1FObklXZTZTd01vVUlRTVIzcVV3bHZ2bHFUSGRFTWpaRlZFLWpvZjRhWC1ibE9Id0JMMm5aZ01LWkkxMHV2WHNHTGpFNFNRU0dQWDNKSXlnaFg4Z2pIajd6clRnUWliMkNqMFZPWmd5aTVFa0J0b212Zw?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaDVhWWxjanlVdWxfYlVPU2JsU3g1YksyWFh0VXgwM3hUNkNhT2VoSFAwOWlDU29ENXZ4N3hBa3o2ay1lSGw4WnQ1NGVPcm1hR3N2UmlrSlN5akYzOWRIYVdqSmdCVjZQZ09OYThUamlPNGFvS0NKODVzNDNwX0l5eUY0bnJFaW1YVTExR2RvaVpSZ0pRSGpobWY1ckNaM3FKQlZwTFZ4Nm45VlRzNXNwS2Z4VXpIQQ?oc=5",
+    "domain": "wmtw.com"
+   },
+   {
+    "title": "Christmas Eve storm will bring flooding and high winds to Maine",
+    "source": "WMTW",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMkZXY0N1VzY4Y2FnMElCNmJ5eWUwYTNicTVDTFlqVEd4NWdrblQ4d3J0LXRpLWNRcTJrM0trY29ndFpzbHRGOFdPOGxZS1AtdzNfY2JYS2p5ZHlRbFcybFJ6cVlLUVVTWmdDdzA3VW05MkVIVlEtS1l0SE5pdnZzaG1YZlFmWXZaRF9HclMtVTNkWUxCcDRjVTlyQ2JZbFk?oc=5",
     "domain": "wmtw.com"
    },
    {
@@ -536,15 +544,9 @@
     "domain": "wmtw.com"
    },
    {
-    "title": "Residents raise concerns over Satanic Temple flag outside Biddeford City Hall",
+    "title": "Clint Eastwood never shot a movie in Maine, but he did once get stranded here",
     "source": "WMTW",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaDVhWWxjanlVdWxfYlVPU2JsU3g1YksyWFh0VXgwM3hUNkNhT2VoSFAwOWlDU29ENXZ4N3hBa3o2ay1lSGw4WnQ1NGVPcm1hR3N2UmlrSlN5akYzOWRIYVdqSmdCVjZQZ09OYThUamlPNGFvS0NKODVzNDNwX0l5eUY0bnJFaW1YVTExR2RvaVpSZ0pRSGpobWY1ckNaM3FKQlZwTFZ4Nm45VlRzNXNwS2Z4VXpIQQ?oc=5",
-    "domain": "wmtw.com"
-   },
-   {
-    "title": "Planning to fly? The storm hitting Maine on Christmas Eve could change that",
-    "source": "WMTW",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMWpUbm5GTzVZajhRYU0xUXJVSERHcEtkbzh2TzdBcU1qb2V2aHFOTW5WNHdGU1ZWbWs3VHE4M1VBal9lXzNSWFBpWlpxdVVMTjAtY2tvRXhsd0NXcjh4bGRvY2s4dkRWRHNfZ1JKQjQ2Q09jVWFMTmlyY0YwYmhsRktYcmZ0d2M0WVRqNjA1OEp5UDlSbWVRcEZB?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOd0hPUXdpWms4Y0hkLXlGZ1pUaXJ5eWlwekVZVnd4ekc2SHFyNkxRTkFlT1ZzSnoxOVpURU1FLU14enBmSFZGX19XMlU2cjRHMHc3TExGVEdaSjNWYTlWNHZpeTBMekNVMmJDWDVRb2ZTUEsxWGhvMkdETHQ1a3pHM0ZUd3U5OXlpZ0RwNW9sc1M1b0pPeFZGeA?oc=5",
     "domain": "wmtw.com"
    }
   ],
@@ -553,6 +555,18 @@
     "title": "Leftover Patriots Thoughts: Underrated and overlooked plays from historic upset",
     "source": "NBC Sports Boston",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUEJpY2ZuUlNnbXdRYXVEUlB5Zi1zaXdaaWk2M1Z6LW9JazBtamdhMTV0RmpnREtBbFRHeldoQUV5dXpLVGwxS1phZ0NOaFNWeENKbm5MRWFiaUktNWpmUEZQd3Ewb1duTkJDdnhHNjJtYWtVcEtBdzhwdFRZYXNWNlVibmlGSUUyMnNzYlFQb2s4WkRaeDJNbW8xS2FpRWgzdDdDLUtVb9IBrwFBVV95cUxOV3NRXzV3d1h1R01OVXVTMlpwbHBTQ1NxTllqQUNkUXh4TkZ3a2VPOENRaVFnMEhaMjdqNGdSQXFzYlE3eWliZFJPb2hBUVJUR3lPdjQ5YU1vYzZxZDc4TkVqZTRLYkhDZWhIMlc0WEJ0elQydUJxUy1WbkV2U2toQlZWamNZYnZjeno5ZXAxc2NYaWc5dmQ4dU5QOHRYOWI2cExEdHJFV2doejRtQlFr?oc=5",
+    "domain": "nbcsportsboston.com"
+   },
+   {
+    "title": "Celtics Mailbag: No holiday hangover, Scheierman comps, and an All-Star dilemma",
+    "source": "NBC Sports Boston",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQURCZmEtaG9jMXlVeVNCc01CR1ZfWFdaQWFZZEVmQkR0UkF3dkc0elE3R01WQjUzem1OUEpDZktVWDUzYmExMkhiNi1lQXQ4Q0pqVTJHRWJ1cjVEcU9SZlE0ZTlCNnpKcEp0bHNFQTBhNWVGNE9wU2RXSGhiWGVpSFpMMlJRSEpLT1N0ODUtM0NIMTJLVnYwVHFZUFhaQVhqZUxlZWZFZ2YwS3M1TEhNUFZRONIBuwFBVV95cUxOMFloU0VYd0JYbGhYbEd3S01FbW5qNGJjaHVSWmJyTlpLZkFTRzh4MkdEVzY0ZFZ5alF5QzEwS1pqTjd5aVBCUlFnNUZzSFlyS1d6dDBIV1piTU40RDBvSEFQTUhGamp1Mmg2Zi03a183UVQ2ZzlfTDUxaUdZY0p3LWdxRWp0VUd2b3duU2RQSEJTNHBIUFdiN3B6NWl1ME9QUUxIcUttYmVTYW5DNVpoVThGSlBoUUJYWTcw?oc=5",
+    "domain": "nbcsportsboston.com"
+   },
+   {
+    "title": "Tommy DeVito's father clears up story about ‘toning down' agent Sean Stellato",
+    "source": "NBC Sports Boston",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSzFkaXF0bmJkaFp2TWcyaWh1eUlDeXd3SHByU3pHakJmaXlyZGpBV1gxaXk3MjhyU3piTV9ETExKUjRYMjhxTHNtX3lkcU8wMjdWa0tzN0pWNDZEckZoTGw1d0cwMnR2UGFlMzRmTmlqOXFEOTJZMXRRQVlDUVVySUpqSVp6Z2Rkb1JhNnNEdEtQWUdnTnp2WC14dVZDRlA4aUh6UGlCYUF6NWQ4c3JmT3ZjMnREVGfSAb8BQVVfeXFMUDMzZlIyb1hOeWpwVU5iQ19rOTlfUjkySG9hb2VHbGd1UDFEM0lIUFVmR0tDZUI5YVVTeER3RGFWenh3UHhDaTc1Tm1fMEZ5VlB5UUwxczBEa0NqelozWEM5N3FWeUtGcTRjQ3oycVpITDJ2VjNPMEJrYWVmOHB4Y3lrckQyOEN2bmVIaU84eGdnOVdZd3FBTzZUNFBiWDZmNWtqay1faEZJM1JtTVU4VnM0aEItVFp0SDMzWkFCTU0?oc=5",
     "domain": "nbcsportsboston.com"
    },
    {
@@ -566,7 +580,35 @@
     "source": "NBC Sports Boston",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTXhkMm1DcVEtSElqV2ZHVzVQdzJKTDJ1dWtnN3JOX2lvX2NkRlNCV1RzQ2N6NkNvbHhoWXJHQzBJUWVWN0tnblB4LW5MVVNQc3FxRXBUZS1DMmRhQ1M0WTJRUlltVGhpNG1kTXE2NHlrcUJ3eVFfVDlHQ0d4UHlvOUM2ZEw0eU8xRmZlb20yUVcyeUVBTlBKUGdXR28welhObnBHMlJWSE1iVEV6RHc0MnpBZklpdXZ60gHAAUFVX3lxTE5xRUFZdU5ncU5RNW10czA5SURVcDc5Sjh3ZFEwUS1iMFVMNWhzcEVRaXF4SVE0d2d1ZHJWS2p5eXFia0ppdXBuWXZzT25sRDlfQmlVZTNvREtlMkk5cklLZjhKem5CenB4em55U0dGYWp5Vm95ZXJnR2tQLVFjdHdHVlhMbnJPeDZBRWRfOUw2eGRJQ0JvWkQxN25TRHk1QXl2SlNhTUFaSk9WWloxODRDeG1oXzNFNG9VNE1YbllrTQ?oc=5",
     "domain": "nbcsportsboston.com"
+   }
+  ],
+  "nhl": [
+   {
+    "title": "Danford",
+    "source": "NHL.com",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5QQTZjcmdWU1hmbXc5a1l3NWRZdmo1NXN2SGQ1eUhtUjFTMzhqZzk0dlJwTkIxRmQxUUZrUDVqbEhOdm5INEtEeU9qVWh5NXVJT3VWMkRVMThyTFdfZ2UydHBGVjVzUGJvNlhJ?oc=5",
+    "domain": "nhl.com"
    },
+   {
+    "title": "Vancouver Canucks - Calgary Flames - Apr 10, 2027",
+    "source": "NHL.com",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hdFdUd0pOaWtoME1PT2pINlZqT2RYdXZ3WEFFamlQWXctVk5jaWw1RWpyWlBKZzg3Tl9GZlBWOEQ5Uk9FSENoR1NST0JLaHIyejh2bmp6T184TFNZVTY1US11MURlN2cyd2NfT1FCOVU?oc=5",
+    "domain": "nhl.com"
+   },
+   {
+    "title": "Florida Panthers - Edmonton Oilers - Jan 7, 2027",
+    "source": "NHL.com",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBnc2xKYmFUSGNqZTR0MGtXcHk3aThDS0pKdW1WWUZyWnVnUVpXZUloa01yOVJPLXp1NjA2VzhyQVVvSHBLMC1vUlN6TTlyVDJUbmVDMXN2WFB5RGFhaEdHbkdvbjJOQ3IzUmVfMVBodVU?oc=5",
+    "domain": "nhl.com"
+   },
+   {
+    "title": "Winnipeg Jets Authentic Pro Rink T-Shirt - Mens",
+    "source": "NHL Shop International",
+    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQTctVGFUZkk4S2hiSHBjNHB0MVJzakJwYk9YZ1RjcFpzeVhFSEhOc3p1OVNneFp4QXRybXBOU3hjX2ZQa1NSdXZVcl9JdlhUb2YwVGlUMm9LQVBadndMOFlQMWEwcFlkb1dsMGNzeFhGZ2FyUXJ0elh2QnpHVnFrMTRySGt5aGg5MFFUZ2ZtREZHQnEtcExNQlFReEFmWnEwSG1qWERIU0ZKTTh6Sl9vdXNoQ2ZvdHJLQzhaaGE0Z09sRmtObnBWY2Y4d2FlV0F2WXNIMFE1Z2VmaTB4TzViUmRXaUhMbnBiMURuZFI0bDE0a3RNTWpCYjhsUGxzUWJ0MFhR?oc=5",
+    "domain": "shop.international.nhl.com"
+   }
+  ],
+  "celtics": [
    {
     "title": "NBA power rankings: Are surging Celtics the best team in the NBA?",
     "source": "NBC Sports Boston",
@@ -574,56 +616,16 @@
     "domain": "nbcsportsboston.com"
    },
    {
-    "title": "The four biggest developments from Celtics' win streak",
+    "title": "Patriots-Chiefs preview: What Pats must do to pull off upset at Arrowhead",
     "source": "NBC Sports Boston",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU2E3cEVqQ3hoRDBqaUZCbjBaSkFkQlhxU3ZMeHF2b2hsY3AyNXpMZnZPbGFBRnM5a0Y5YWxfdzdFNFhEamV1TE1VdlJ2SXFWbnZaSHdKaWc1Zkh3dHRXd0VSallEZlhpNlExalEtTXJna0praWZheWY0dENfNnk3Njc3QnZDYXV5T3hrVkR5NFA1YTFsckxhaFlqUdIBowFBVV95cUxQeGt2WWJobnY0bUVMSHpvNVU4UGhfc3d4a3dJM1V4RDRCeV9CRDRVdWZUakd5Ql9MN0tuZTd3Wl9TdWZTaFRYQzdLbzc0ZFAtV0dhazBfcnhaanZfMTNlOUx0Ym9wZXNCTzNybkxleXkzVEVaRy1WcW9hSGRhNTNrOWtvM09nbFVoV2c0SDE4WWtnTWdmZzJHZ2V3cXl4OXZkaDNR?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRlZKM2labm5fQzd4dllZXzNvZ1hmd25ZWTBmT25GU3k5b2dsTE9xVG9rN0luVkxsSGZOdWhoVERjcHh0QzlUa1BsQlREN2d1NTJ6QlZDdmE5Wm0yRVc4REdrUEhMZURyRF95UEZhSV8xQW1rQTNwcUEyV1FNZlFVeE9wV0VFSjBxMmw4bkd2enZVR3I5LXB0MDRGbVVNNGt4YnlWbkRqeTdQRVg2Y08tT05LX0ZUcDFfaUV2MnhkWjdTWnVs0gHMAUFVX3lxTFA4OXJ0VEtwLTYwbTYzekpUQWJlbzY0d1ZKbVBlS295U1pxUGJGMTZYYVhRTko3V1ZnOTU2QjZ0aTBqMGtpRVRJY21vOEItdEJZLTJlN2FCWTl1V3JxLUdvdWNyUjlYZE1sdUZvYzRybmR4amdFSmh1X1FvRWJEOGV2OEY0bzdBT1ZIUnNRdnZMaEpRQlpLR1ZlTzhMQlJrdEx5SkRxUzNOMFBVRHNjODA4Q29aN1RuQ2hUdWdKZWRoUFlHLVZSVmxLMzB6bg?oc=5",
     "domain": "nbcsportsboston.com"
-   }
-  ],
-  "nhl": [
-   {
-    "title": "Jets at Predators projected lineups",
-    "source": "NHL.com",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZlFqZHp4Qm1JcTI0Z2FUdjhiUWlGTUJtZzJGTUlZTjEwdkl2VVNwTnFWWW43RVc2MVljMXA5QVBrbDR3em9TVXN3MXE4XzlkQVJXRS1rQW4wM2FRNkU0a2dQdWV6N3RiWVVPVXB1eUtldUl5R3Y4WHR6aUZzM25zd1BmYi1Lc251VGwwN0FvcWVlQQ?oc=5",
-    "domain": "nhl.com"
    },
    {
-    "title": "Play By Play",
-    "source": "NHL.com",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE42U2Jlc1RUZnRGMHc3NDEyZmtmSmpzX0RqZDU2bWJNTDhtbnRnZURJWWpGSHdWOHZueTZyMjZXUnRMM1A0eW9xRFRYN1NNMzFzRGpCTGNESEl1RzhHRFNLVjQtQ0UzbTJZNU5QZw?oc=5",
-    "domain": "nhl.com"
-   },
-   {
-    "title": "TOR@DET: Dach scores goal against Sergei Bobrovsky",
-    "source": "NHL.com",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcVBUbkRaR19DRXo0VS1jRTdBQ0pydWlYZUdtX3p2cWlTQnR1V3JPd25qTHdTSXFUTjE5aUhSN0t0b2t0b1ZpS0E5NGVjWnI5ZjdmdG5hcldYbnhmcWhlM0YyZ0stQ2tiZTZyNTVfb0syN3o1RWMtZVM0M1dtUkFtMnJfX2ltMG1MUU82ZTdkWGNXRWZUTF9EN1MzdFk0cDQ?oc=5",
-    "domain": "nhl.com"
-   },
-   {
-    "title": "CGY at DAL | Recap | Dallas Stars",
-    "source": "NHL.com",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE14Y29wOEdic1pkRjRWc1I0ZzhSUEF4cHZnMkF6VTVfUHBHRWliOWUzeFhrMDlnbUVFazlndE9JVEdIeFNnY1J6bWViS3NyY1pwN1dCc3Zmc1RaQ3o4VTBaNGpOTjBfeDZDSDFQVno4UQ?oc=5",
-    "domain": "nhl.com"
-   }
-  ],
-  "celtics": [
-   {
-    "title": "Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-    "source": "NBA.com",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80QldVY0xGOF9KazFRUERSbS16ZzREUVRRV2xzbTFlZlRTNEttZEc2WHU4dUd0dHJPUV9BTHhYaTNQdWpNLUp5dlRJMVNmVzZGbEhWZ3pQczZUQQ?oc=5",
-    "domain": "nba.com"
-   },
-   {
-    "title": "Ex-Celtics Teammate Makes Surprising Comment on the Team Without Jaylen Brown",
-    "source": "BasketballNews.com",
-    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQdVdUNUVkMy1PYWZLYlhLcUVIckxzZTFEVEFzWWNvZmNRTHUtX1NYcnctTG1ELV8wQkVWUzhYV01KVVZuRFFBRi1wYjBMakw0alE2Tnc4OGpzdC1wRW95bEVjM2tvaDdLU1g5eUFyQU0ySkRjNnVibnBOUHprR2xxb3UyY3dhZnNnblRlQWxDdkFSNVJtV0ZWTzdJUmwxVTkxUS1EV21iRjByQVM0WlFSMlB0SDRPR195eU9nbUxxb0JoV2ZNZXE3Z3NRTUtqUEJ4eDVMb2Q0Vm80NDd0RWp3WjdfZE1feVdrZ2VKdjZHRUdRYUtaUGFIdmUyc1psdw?oc=5",
-    "domain": "basketballnews.com"
-   },
-   {
-    "title": "Miami Heat @ Boston Celtics: Live game updates, stats, play-by-play",
-    "source": "Yahoo Sports",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5FSWRFMmtOaXlxWk05emZyT1ZtUDI0VXE2MVdTejl3OFZIOXl5a3p6cThJQUJOUC01dWFCLXpHSk5EMFRsNDZCc3hzSFhjU3hoRVpQbUxDWWJBbzV4QTNGeFEzZl9vemZTMkplOVVfdjB6TjVY?oc=5",
-    "domain": "sports.yahoo.com"
+    "title": "Patriots-Chiefs Week 15 preview: Keys to victory, prediction and more",
+    "source": "NBC Sports Boston",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNGNTSmoyV3dGRnlWVGVrMXZJVHIxeW1QX0pwNE9xczg2TEllekU3cmljNjlRVXhWUklhaXdxVHBpTjdzNmQwUE5nd2x5LXJtMUxvV3FIQXNfdzJ2N0VUZ19SekE1aDRmeFVqcjdXRXVWUGYyek45dE1UUXZ1U3JCbVkzcld6WVcxdGZBWTRZck83ZTNFMi1ReVZkcU1MX1HSAacBQVVfeXFMTzVQejBkWjBLRnpucnFCQ0Fxb01lQVBmTmdwbG9vdmRNU0FzbUc0d3pRb2o4cmV3NnVMSjRBMnNuZHN5Nk1IbEFBa3d0WGlEYkZ4a1JSZ0NKby1ETk5xTjNwWWVxM1dVeXNKMl9zbzI1S0w4bGxJWVZaYWxBdVlobVY5SUxWeFRnYzIySEw3eEcxWmp6QXExZnJ0MlRPVTF1NU03QmxoSG8?oc=5",
+    "domain": "nbcsportsboston.com"
    }
   ],
   "patriots": [
@@ -654,9 +656,9 @@
     "domain": "nbcsportsboston.com"
    },
    {
-    "title": "Patriots-Chiefs preview: What Pats must do to pull off upset at Arrowhead",
+    "title": "The four biggest developments from Celtics' win streak",
     "source": "NBC Sports Boston",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRlZKM2labm5fQzd4dllZXzNvZ1hmd25ZWTBmT25GU3k5b2dsTE9xVG9rN0luVkxsSGZOdWhoVERjcHh0QzlUa1BsQlREN2d1NTJ6QlZDdmE5Wm0yRVc4REdrUEhMZURyRF95UEZhSV8xQW1rQTNwcUEyV1FNZlFVeE9wV0VFSjBxMmw4bkd2enZVR3I5LXB0MDRGbVVNNGt4YnlWbkRqeTdQRVg2Y08tT05LX0ZUcDFfaUV2MnhkWjdTWnVs0gHMAUFVX3lxTFA4OXJ0VEtwLTYwbTYzekpUQWJlbzY0d1ZKbVBlS295U1pxUGJGMTZYYVhRTko3V1ZnOTU2QjZ0aTBqMGtpRVRJY21vOEItdEJZLTJlN2FCWTl1V3JxLUdvdWNyUjlYZE1sdUZvYzRybmR4amdFSmh1X1FvRWJEOGV2OEY0bzdBT1ZIUnNRdnZMaEpRQlpLR1ZlTzhMQlJrdEx5SkRxUzNOMFBVRHNjODA4Q29aN1RuQ2hUdWdKZWRoUFlHLVZSVmxLMzB6bg?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU2E3cEVqQ3hoRDBqaUZCbjBaSkFkQlhxU3ZMeHF2b2hsY3AyNXpMZnZPbGFBRnM5a0Y5YWxfdzdFNFhEamV1TE1VdlJ2SXFWbnZaSHdKaWc1Zkh3dHRXd0VSallEZlhpNlExalEtTXJna0praWZheWY0dENfNnk3Njc3QnZDYXV5T3hrVkR5NFA1YTFsckxhaFlqUdIBowFBVV95cUxQeGt2WWJobnY0bUVMSHpvNVU4UGhfc3d4a3dJM1V4RDRCeV9CRDRVdWZUakd5Ql9MN0tuZTd3Wl9TdWZTaFRYQzdLbzc0ZFAtV0dhazBfcnhaanZfMTNlOUx0Ym9wZXNCTzNybkxleXkzVEVaRy1WcW9hSGRhNTNrOWtvM09nbFVoV2c0SDE4WWtnTWdmZzJHZ2V3cXl4OXZkaDNR?oc=5",
     "domain": "nbcsportsboston.com"
    },
    {
@@ -674,29 +676,23 @@
     "domain": "pgatour.com"
    },
    {
-    "title": "PGA Tour announces 2027 FedExCup Fall schedule",
+    "title": "2027 PGA Tour full membership fantasy rankings: Nos. 1-50",
     "source": "PGA Tour",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTnRPZmVXbmlzbF9KYzdRQXY0bnpqNkkybkdjNWczUjBEdmhPUnhfZ0x0ZDFMWEtfOGxydnd3MjNaMFM0TmtCdjlKQmswTWlXQlBHRWU3QXdwMzJFd2ZXZ2VjajRJbzVVTnkwX0w5djNoUTdFbEp6YmRfaGs3V0pDcGNDOVpwTkdVUFBCUEhPMWNpZWZjRmc?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxORlV2dndQN3RQbkIxMXRadXExeUFRckpqLTFwMzVGQlJEVG1JNXVDOUU1WDlZVGI0TmtYMm5ERTF1UkZfRk80RldDRjl4eWZrUk9WNkxVa25pazZtd3lSaTNtS0xMYXFtUm04WDNZeGlXV09EOVg0dks1czdJLXdpaDJqclpsMDZYc1ZnZ1RfUmRNRFN1OTBNTWd2Si1KTVhWZTFPMUExT3lXdGhBUkdfOUVLR2tnd1hmQ2xadDQ4WVBlUExUWUN6eGx3YzB4emVKNDc2TWxOSFRsdzU0WDdZc0Jjc3JlZFIt?oc=5",
     "domain": "pgatour.com"
    },
    {
-    "title": "Purse breakdown: See what teams bring home from PNC Championship",
+    "title": "PGA Tour announces 2027 FedExCup Fall schedule",
     "source": "PGA Tour",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQcE5DWjhLZFljVkNwWVR1ZEphUlhEVElRaUxFOUxXMEtkZDNNM0RfblFwWk4yOHlfN29QWXh4NW5nRTRVM2REVHI3bHFlbGphN0NZRG9sbVhXdDJUUGswQ181dG1UWTlSQTEyZUJMOWotNXhlZUFxQUtRcjBlN3dfVGtISjFfb3BENHgxWFNpTV9nbEhGMEVRaFhqWnBMbUJKZHQ1eVNIclZZbF85ZFVxc1hpRTYwcFU5eHg0bFh1WWJvWUN0WWJqWHVPNTQzSEswZ3hxc0N6YWx0NU94cXJmSnVxMm1USTZ2Nlh3?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTnRPZmVXbmlzbF9KYzdRQXY0bnpqNkkybkdjNWczUjBEdmhPUnhfZ0x0ZDFMWEtfOGxydnd3MjNaMFM0TmtCdjlKQmswTWlXQlBHRWU3QXdwMzJFd2ZXZ2VjajRJbzVVTnkwX0w5djNoUTdFbEp6YmRfaGs3V0pDcGNDOVpwTkdVUFBCUEhPMWNpZWZjRmc?oc=5",
     "domain": "pgatour.com"
    }
   ],
   "denver": [
    {
-    "title": "Johnny Bechamel’s to close Denver restaurant",
-    "source": "BizWest",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQelF5QVAzZ3ZsYm5aSEZad0YyU3BaeURzdjRvRTdEd3ZvLWZQVnljdVgzWWpwSFVKUEVjN3J3VHJLUHdBQzExeDdjNTlfamVOYUwybWt1bThEUXM5dWJzdEhNRDYwdlkwTklTcDdpLXY0cnhhTXVTWWhUSzlFVkRoMQ?oc=5",
-    "domain": "bizwest.com"
-   },
-   {
-    "title": "Canadian air will bring subzero wind chills to Denver Christmas Eve morning",
+    "title": "Holiday travel surge hits Denver roads and DIA as AAA and FAA brace for one of the busiest days of the year",
     "source": "Denver7",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRXo4YmRQNHUxSXJIZklfWG45TERPSWxVX0FpeXM2OTBVZTVPUjJBX2hBbUMwN0E1NUoyVVgwVlppR2JaRDFoaXJsMDVLa1M1N01YaHFBZjhjVWo4MnVZSTlzVUVfZkRnd0JFU3ROZ05xTG1NLVdTeHNrZ25mNFQ1alE2RWdEdHgxcHhiWHlUQW9iUGc5TzJpX3o2Y1VweVBHRlJiYmR6NlM3UmwxNGZReUk0WC13SHVUX0R6Rml0bw?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOWFY5NGpwaHhUTm5MXzAza0lJVFhCcHZFbmRqVGtZQWpMQnBCOVdMSVZ4OGdjRlZoYjBIMGp0YVJubk05VDdJUmc5SWZmZ3VmOTEzY3Jsd0FwTGJDQlBvaEJDVWFvZmpiaG5OakNyVzhOaDJXeWVQMHN5am9ZaVdjWmNnMWhzaUw0c0hncFB4RDBBaHozMWhZUUEtNmtobnNHdUczTHNBYmVkQTE4bzF5WVFxRWVtSVhCWDR2cWNxcko0dTdyLXpVYUFoRUl4anJiWFAwMC1zTW52eFI2b2ljWjhR?oc=5",
     "domain": "denver7.com"
    },
    {
@@ -704,153 +700,43 @@
     "source": "CBS News",
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNY1dLcVlSZlRLMjdEenJVU2NZX19UbWtCb0FHeWZfM1lqS1U0TlRvdDdpckNJUDhDTTlVX2JWUVl2cWlTNXR4WWJqX0xZbHdwUkpwaTE4OEFfTnowdWVHMWxCVHRUSVN2Q1BHRy1MXzY0ZkQyVVVJSlJlTkhTYndYRDg2eDdBWjhVREZoSlJIZFRIMUQ1X2pzanF2Z0J2dw?oc=5",
     "domain": "cbsnews.com"
+   },
+   {
+    "title": "Winter storm blankets Denver metro ahead of Arctic chill: Here's how much snow fell in Colorado",
+    "source": "9News",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOXpfNDBUMVFQR0Nabm9JZU9XdW5tX1B1T0RsMHpheTg5SW5IR3l6NFZTcGgwZjlEVDRQVGtZZUlxRjU0UkV6SFh1OWNNZ2dOZjc4bFVNVWZfczlYb2doVWVJYWVBMmhlZF9YSDVPMVE3bHFFcWlLcWt1MXF0TW5GNS0tX3p3U0Z3MFN1X0RDamFFNTFmeERkeUZOanBnVm84RTFpODNoUXpJZXFRMmoyNTk1cTlBbktZaFJsN3VsN2JlRWZVVE1yT1V0UnVHMm8?oc=5",
+    "domain": "9news.com"
    }
   ],
   "nation": [
    {
-    "title": "AP Interview: California's Newsom says Los Angeles wildfires changed his approach to Trump",
+    "title": "Russian sabotage suspected to be behind deadly blasts at Serbian explosives plant, AP sources say",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPS1BZU1JVZVNPSE12MmNMVkh5UXNaeTVMRDdYNzhVWHVjMVppTjJPamk0M25HRjRjVk84SldmS295cldXY3VQYVRteldwTlRRX2JScHU0Q1EyaTFuUnBBeEZfVjFhaGs0ZThYYnBsNy12V1VwVldSeWtJem5wYmF0YlZxMHdwS0YzY056V1MxaW1WU3lQWnFEZnFhZ3lYYlNxX095VWRVUnBWVXdSWW5ySUFBZTFZd2dK?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYmxqd2QzTFBZX2p2MWh3Qzhod3U5cUhLR0htcEdHSXFkYWVZTGJVNS1SMmF3U2pXZmgxMEhjeFVVQ1FNVS14bWp1bGNIMVh2MlozVGxtaFNsLUVsRndVVVloZUVyQmI5Z3Jpcnc2cFhhYl9SeEY5emo3UXRHRUotZ2N3X0NhbHZFbEdZM2lIdXZSTFoxMlI0Q3BhOUlVLXc3bkE?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Advocates file lawsuit challenging Trump administration’s plan to deport Somali refugees",
+    "title": "US and China agree to extend their trade truce for 6 months until July",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVjBqWFNtUldiUnE1anBkZm5MNkJuM1hmdDNsZGdQeFFXZzlINGdvNEU4ai1BeGlhRmxIZnItNm1leUN4WmNMQVR5UklKQ00xeFBYZmcwczZoaGhuUDFhRGp4NVFJTlJ0X1lHV3FncGI1N003Wk1pcTZHZHJzNDZTSEQ3SXJ2bG5meVdwSk16TjZPenNZQTZOZWVhLVNCVl95MkE?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Former Kansas mayor who illegally voted as a noncitizen is pardoned by the governor",
+    "title": "Democrats seek to halt Trump's overhaul of agencies that oversee national parks, wildlife and energy",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSWpQYzAwVlhuMWcwZzhfazBEWjlZUE5ROEZMRVFILTJlcVNqYUJDMjZLYlhwMmItQ0xHUVVFVlE4TTFnMGxpdmszLVp4ekwza01rUmprMGhPQU9wQnVQb2ozZFhDMEw5WlpDR0JjM2FLaUpST2h1SjM3WV9qR2o1OEpSNkxJNGRKY2ZQaFVYUHBCQV9sSWlvVUlkRXZYaVpoY29tOFhYbk53UlFKejFnbA?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMVkyUk9CQzJ2a1dBWWtTOTNGN2VTQzBVSEdSSVZJaW1WRTAyb2dMRFoyNkxiR2I2SEZ6dHc4bGphYWRieXVEeWtSd0M0a2NWb09TRWhsc09jcjdaaDg1N1R5SWlobS02eTZFNDh0T2Z2LWlxUEwzWmxBUTBCNWhhdmJjeVVMWWxidXZMcWdVTFVJZWlFRjNsdVJlZ2tnQkU4U1dTdTVlZHJ4a3pMamdOazJ5MS1DYkZwTDEw?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Georgia judge overturns victory of Democratic state House candidate after eligibility challenge",
+    "title": "UAE investors are pulling stake in Trump family-linked crypto firm",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPODlCblROS1RFQXpqR3BGRHVYYmdfck5JNG95Q1VaNWFad2J4UVFwQXpnZk5YT2hUTmVIbW9BOWV1a3NWc0ZEcXM2TGRubU9DNU9UZVY3MDdMb1JJOHVwdUZIaU9MeGo2NkFVTHlwU3JEQ2Q4cUFJdF9zM01FT2JfMUYxQWhNV2IxRExxSWY4M2Y5aWNrNEIzMFpGNEIycVc2amNBcVEyQVRpQQ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNLTBEakxYa0lBbE14S2dHeU5iY0ZOVnp6aFEwYWhMa0Y5S3AtY2MyLWFXdXl3aWVyeFpkdzJYdDJyUGttSkdzYXZpYTFOY0ZZZU1nTzR3Nnp1Q050MXRrQWc2NVF4ZV9fb2pia2lhR2hZa2dvRmxibjJoUEM1Y3pnWHR3?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Democrats are calling Hegseth and other Pentagon officials to testify about the Iran war",
+    "title": "FDA will decide next year whether to approve the first psychedelic medicine for depression",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFZUeFBsQ2gzX091eTB0MEFtLUpJVFBqRF9IMDVDWlB6Vm5fRUNYVGpWZlI2RlVXcFdFYWhnTVhFTHhWVjhuRG52ZGF5M1J1RE9fSFc3alBsN0ZHaGpGTnhPbUJNeFNGbkMwZG9CekF3UENpckd6Mm1TQXN0ODIwOExfb2dzSGJvYTFKN1NRcnlaSE9VRjNNRWpZSzE5TndxZmVZU0I0bw?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Trump says his library foundation is buying Red Cross headquarters, a deal Democrats call corrupt",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWlYyQkFNS3EtcGxjSzVfdTk5OVp5XzR1WjNNa2lCNzFQVEZkMGlqaERZN092QVpLQUYzc24teWRHcEhRZWJEcjY1QXFraUFuTUFBLTZVMnc3eFFlcEtXS2lreVVoNndERVh2UWI1bE1sYVpmOXBsbThCLTlUdHlXcWZrNGFSb05hbjdTNmd6V2ZFbFM2NTZmS0VwOXhBQWxLejBr?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "A toddler's overdose, a mother's regrets and new questions over DEA letting fentanyl hit the streets",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObUU4eUVnVFhfRWw3MTFPUWctY3VISU1IbWJoU0RXVllteDhIU0lhSlptZkF4ZWZSdzNMZ1MzLXFQUkMyS1pQc3dwSDgtUW5ZUWZubGNfcms5cXZvdHhRcGFTTEc3VnU5bUFFY2NhcUpCZDdHNUZ4anp6bElHN3F6ZGQxeFJIZWhjUUVwVnVDbmkxZUlBSDF4cWQzLUxkNW5keVZYOVM0SXNGVWFnTEhF?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Clint Eastwood, tough-guy movie star and Oscar-winning director, dies at 96",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVlRiSHVJWGhCV0RuU2FTSW8wcjZOSEJBRzRTR2l1MkFSNl84bGxiaFo1dV9FWmdpNnZMRjJsLURxS2pLREVtSHZmU1JYZkFzcFYzQ0liem9ZY3FSMlJIWUNGTFp5STNoSHRqV2VDeUNlWWNXLVpxeUlZNURVc0VONzBFOS16Zw?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "An AP reporter describes the toll fentanyl has taken on New Mexico amid questions over DEA tactics",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNDlreDQ3OUJ5TUJFRmFVelFpUWtRd3ZFam1Wb0R4WlZZdDY1VGllcmVhRnM5bUoyODQ4VWg1M2V2Tl9TSjc1eWpZV0ZDdktyLWFoY0tmTndYTGdtbEFpS2NQMkVhY2FWRWNVTWpLQ29aNEpfa09IMTAxZ0xoMHJ2Z1FseFRVNlpRaGpnYmRWNjNuVnZnOEE?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Democrats who campaigned on affordability lay out 2027 plans on wages, childcare and housing",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaWc2Z1J6OTFTQ24wVjdtaUlVdmlKR1JlYUdVOGtYMkVUMUM2WDhmQ3lCQ1dTU0hXUkRqMzFBWG5vUExqRkVYYU1HQUllXzV4TU55N3ZSTUR4NzBoSDJhY0VrSWgtckg2UVFPOWZ5dEFINVpEbkxNX1kwRzQtWmEta1BoYVRrU04xS1lWblB6ZUdQUVlLV3pDaWNUQTRJVXMzU2kzV1k4VWtKNVpsVmtfVA?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "As Jay data center project restarts, Maine advisory council recommends new regulations",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTnJXaGpINUhQQTgwX3gza0V3NjU0Z2ZqVWtVa3hGeExNZlVGYWhmZVZfNjFMRmdRSWw5OTJyM2Fwd3lzbXRNRUg0RE42MHV0WWtFdk04RkJ2ZnFxeW5RcUtIcFM1M0Jwamc0MlRWVmt1bXJMWDllWWFzM3hMbnd1Smd6ZXByazRzRnhEZXpVNXhmQ0M4N0FCY0l3bzNNZE53?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMjV3c2RxZVdVcmpaRFNjcHpWZXlERTdTME84V3VsNFB2Q1VTYkY2NTg5QzZCMzVfU1pmbjZGTHBid1B0dFZtLVE4d0FsbnNtZnFLelRhVC1jSldvUFVLSTBVa3BTbW1QZGtfZVBPYUhnVnU4SmNhVDF5Y043c2huRHpZbnVhVG12RHVN?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Clint Eastwood fell in love with golf and Pebble Beach and they loved him back",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWGtkb3gtRW56a0thRUVTWHNWSVVnR01mWEo0anFuLTZwNmZQWmpJcF9IX1c5NWlJRlZXbGF5TjNpU1ktU2lZdVdGVDJGc3lzTXRaLXZfRDVGQUZxc3dWN1pxUTgyR0szVUFwWnRySW5aMWlSMzBfeTJoMTV3UFBqTlVUaUtpV3NBX0dOZzJOTmJPUkg4ZGRZ?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Storms in Texas leave at least 1 dead as severe weather arrives before busy holiday travel",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZUhnZnk0V1BiN1hpSGk5blZkdEswcjRpRXlzdVNPMTVPUHNXR28zOExNREpUcU9iRzdHR1lCekMtQlpDMnV2R1VoTW1jWmVESlhfSjZxRjdVeEZ3NmFOLV94SmQtYUF3Mm1KZi1udDY4QnBiMHZJZjEzcVhOTWRhX08zbTJfeERWTW5wcHZhXzVaZ0lzdzBDSFVXLU8tcTJCTXkyWg?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "What does NBA expansion look like, including what are the team names, when and where they will play",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNei1fZEREMUV6QTFKX2gtejNHWmtmd24yblY4RXNqX1hXTDhfUGI0ZmVGaEVLV3I2ZUY3NmN5ZU92dTFTa3phQ3AzWkJhUUZrWG9YQUs1dTB1VWRobXVla051YmVncnhPYlowdUlmYmFnZ0JKNnpBeDBEM2FyWHZsV3gwTWdmQmhRclpFTlFMeGVyQWtwMVE?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "US consumer confidence slumps after post-election bump with anxiety over jobs, inflation persistent",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSHJiMmFjYnUzalZXbHR4U1ZsN0tDVUVOYVZkOUJLNXAxTURvdGZ1NzJraVdKbjRQNGJ6ZF9MbDdLQmZXNXFUMDZSZldnZEMyOVBJRjY2V1M2MkhDN3czbHc3TU5fQUU5UV82MUhTRWE3U21qclFzazd6NXZ6VFVzTFE5aXFsVy12cjdnN3llZFpWNEZpbmtqd0trOWVTQW5KSmVJbQ?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Pulitzer-winning novelist William Kennedy, master of Albany tales, dies at 98",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcVdrbU0xbHNMWTFWRDc1c2tfRmwwSmdVZS1vM3VXcGgzT25EbjFYYXo5ZHMyNWdxTFVYSXFkTGNuT2tpX1N2dlNnYTNPcFlnX3gxRHZod2lvS1pRZE1wbHBqclVQdG1pZDJvSWs2Qi0yc2JFbm9sTzZ4cEp5ZGlYNlowMzFyakpWU0FUTVpNSzZPWmxFdmd3RENOcllZN3VS?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Tech stocks fall and help break Wall Street’s 4-day winning streak",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZVlBd2dPOFhqWXZGVWtla3JZOHlhbDdxVlphdzYzWEZWZVc2YjFYOWxuVUhXbXRGSnliajNYR0R3R2kyLW81Y0RhWEdpbjBWalY3M1IzZ25UeHBrTF8wTDllRUxDYWdpaVJDNHpyVkVWamZiWk9GLWg1eS1QbndFczNjUUQ0UnNVSUZvT0JIZ25hTHhDbVp2cFF1MA?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "In Thailand, reggae finds harmony with Buddhist themes for a unique music fusion",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbEhITDI4WGlpaXJYTmdFcjctYkxkUEwxdFotMUQzcnJ1MS1MeWg5YzV6cTZkMlM5SExGTnUxc19laVY5WjZyc2xtNkgyejZacGxmUGdsaVNWQWVSZTQyN056ZlpkdTNtOWxCOEVrZFRBYUNPTUNfRHN2bktvS2YzWDhSbXZxTnpvMmViXy1udkpIQ2V1bVhiUDVWcFBheFdDWEs5dktwZ01WMjdwbFE?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "What to know about the toxic spills in Chile’s Mapocho River",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOam9sbW5kUVNwZEtoQ2RVSk50VVhYQzZBcWdJZXM1dW5QT1EwR3BGV2VHUlpWQ0VVWkZlQ0FUbTV4Y3NzWl9paXNXbnVHaVVWY1lvQ3ppUGJSdExOcWhTcE5LTldKelI3VHVWOWZUNWtramt6Q3hmcnVIOFdGMDZzaHBkdzBielEyaGZqSXpuU1RBNFJqa0t0WmdzRnZTdWZDS1RpNGp0NFhBT1dQaDhv?oc=5",
-    "domain": "apnews.com"
-   }
-  ],
-  "world": [
-   {
-    "title": "'Jumanji' review: 'Open World' can't level up",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbThFd19JN0V3SDdkVkhMaGM4RDRRYXVCTkJRNG04NzBmTE9TbG1TaEJmQXZGci1KOFZON0xEcFdiQk5LUjFaWnpUMDB1ZFpYVmFUWVdGc2Y5UzlQVEtvQWUxbUc1VENQcEJkU1kyc2t1dkRWaUpNWXVtaW9HS201bmhBMXh6clhqbGJjX2VxUmgtaHpPcVE?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Fencing events moved from Europe after sanctions clash with Russian athletes’ participation",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNR2pWU1h3NjVRY1M5NDN4NkJkMUs3SnNxRlNhTldRVElKbGlnbXBRbVg1NE03OXJCTS1yRDhaYjdOT3FBMFo2NkVKMEtyOTY1a0FRd1JTNHl0RkRuUHgtbUV0MGlCSG5UbHY2OG9DSllrSEVsMDdLUXZfRlIyV3BLVWZLOVZuTXk4b3N2Q3dRZEpPbjVySmFFa0ozVlZQdlJKY2ZmRktB?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Wall Street drifts in its last full day of trading this week",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeEt3UlVJVExRVFVzTHp1Vi0tZUMtZDNnUm53ZktfRWlNOUwxVTFLTnJjVm1qUWMtNHR2YWJCam85eFg4Y01vdnh5aXUxcGRES2Y1ZnBCZDBzaW9xc2lNTEppaDJRclR6b3JVVldYRzdvREpMSkN2ZmwtN3o2LWVpZEJzN2lZWWtGd1hhVldxZzdkTzVLbFZScm1Iaw?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Finnish fighter jets shoot down suspected drone in country’s airspace",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOanhoRTlqOEZKUUx4ZWpYZ2VaOEFCR21ENV9jYlpVY21IMWRwa3ZyYkhka2hSYkJXcnNHbGtoa2ZPbjFqMkdkQ3NCd0ZBQW14NTFvdXgwMGdpbWRPLVBNMDF2NS1ZQ2lYLW45U3A0WWdzQkIzYzZsVVpkVjY0SW9Va0kyaFNjU0FacHZ3?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVElydGQ0VkZZUmtIU18xSmU3YkRMNTROVzM1WVBtMHh1ZldadlRpcFZfZHVHYXFMOEZLZHVuZFdseVlLX0NmREg5VnRjMmRxZjZLYmxyRUhYXzhNSDNLNEROV0d3bmJZQ3FPTHVEYlNaTmFoM3hZaVBfTEhOR3F0NGJmVTg3QTFtOXpoREVGa2o0eV92M25EVVd3RGw3a0JqWUE?oc=5",
     "domain": "apnews.com"
    },
    {
@@ -860,45 +746,161 @@
     "domain": "apnews.com"
    },
    {
+    "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes becomes law",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYWJBd2l2QW4xUnFFbGg5R0l4UHdHRW04QUdRRVU5UzV4Rzh3TkwzRGNSZ0tkemNTbkVXVFhMZ2Ftbm12WmdDVXVhZTd3SkFoUXhGMkw1LWdGUzZSb3AwY1hLRC1WQU9sSGIxSTRQS1h2VjE0eEJ6WTE5a05YLV9tbWRvS09jYU5qZTJEcW9yOG9IRXNWTUF2eTNRdHVOdGVsV2c?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "AP Interview: California's Newsom says Los Angeles wildfires changed his approach to Trump",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPS1BZU1JVZVNPSE12MmNMVkh5UXNaeTVMRDdYNzhVWHVjMVppTjJPamk0M25HRjRjVk84SldmS295cldXY3VQYVRteldwTlRRX2JScHU0Q1EyaTFuUnBBeEZfVjFhaGs0ZThYYnBsNy12V1VwVldSeWtJem5wYmF0YlZxMHdwS0YzY056V1MxaW1WU3lQWnFEZnFhZ3lYYlNxX095VWRVUnBWVXdSWW5ySUFBZTFZd2dK?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "U.S. News: Top U.S. News Today",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTFBlSV95cW15dzRMN3BweVV5a2ZVclpfUE5TYWRCWGtHX1VOX1JuNklpQVZ0NnQ1Q3diNDlUbmNPYw?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Thousands of South Korean students protest ruling party push to oust Supreme Court chief justice",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVW1QMEwzSjFtX2Eyd1hwOC1TLWhqZmpVYzJqUy1BQUpiRDlKWXRrSGY2RmswLVBEQ0Q0eFFwX01tODNFV2tPQVBrT0hJZ0ducE9UVGd6N0JYZU45eDVidFRibTJiS2JJUzk2UFMzcDhwek9Vcy03Y3pvSWxrMEh5c2hNR2owamJVWHNONTc5ZXpUcDlzbFJodXBDUERzZmFsWGpsR2VjUVE?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Federal judge halts Trump administration’s plan to deport thousands of Somali refugees",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbTRtdTZmaEh2MEFaRUJ3NXMzYXFLZ3liNVdNQUVJUjVESXJob0IwVzVNZjA0akFFUUJlUnpUODBDUk9fdG5BOW1tTHR6ZmM2Rm5QdHdRLVY4ODhPY1BVTkZrWVlCWVRtb2xhQmduTHpFbW9oRGw1SV9MZXVLNTRvTlBGLXpES2RURHFsSXBiZmVzSmhGb09yWTMxaURBa1NaQ1E?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Mississippi AG has cleared nearly every officer who shot a civilian. The public rarely learns why",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWU9qazdGREw3SzZpVDh0bklxeW1GM1h0Q182dUY0ajVnejQzQlYwY3l2OVFwRHlGSHpUWDFtcmE5VXBZcDdKSnRPSHhEbWUwbUpnWnZyYjQwdjNoaW5fM0cwR2VOTXVveGwwUmJCak93RzFBc3ZRS0RMSkZrWHVuc0JGMEotWGhoU1pheUxrTC1XXzMtcG1PQXlnZjR1QkhOd2l2LXlTNFo?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "A toddler's overdose, a mother's regrets and new questions over DEA letting fentanyl hit the streets",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObUU4eUVnVFhfRWw3MTFPUWctY3VISU1IbWJoU0RXVllteDhIU0lhSlptZkF4ZWZSdzNMZ1MzLXFQUkMyS1pQc3dwSDgtUW5ZUWZubGNfcms5cXZvdHhRcGFTTEc3VnU5bUFFY2NhcUpCZDdHNUZ4anp6bElHN3F6ZGQxeFJIZWhjUUVwVnVDbmkxZUlBSDF4cWQzLUxkNW5keVZYOVM0SXNGVWFnTEhF?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "An hourslong Russian barrage on the eve of a Christmas ceasefire kills 17 in Ukraine",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOYllYWmo5X19PdFdLZ1BEMndleENNUjdVVzJCVVFGcXVzTjRTYXVWRzlZVWR2eHd1cVNxakdBeHNqSnowNjc4dGJyU1VuQ1VTWUNKSFZDWXdTNVhFVEdONWRXSTYybzhCWGloeDN0bGY4QmozN1ZiLUgtUVFEZHRVUjlKWjRDdVc1cEpsempvakxsZzQzSUZUeUNmdGZfdkRE?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "6 major revelations from Apple TV’s Justin Timberlake docuseries",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV2ZqaEZDRkdVLVhEZF9waktZdnVnR211ZG1uNWg2T2paQXR5bjRJZHFJWUd6cEpXYncwOHJEVzBabXprd2R4ZlpCTkZYQlE5X0dNeXVBT19ma0NOTVZUM05lU01lOUhXTzUwcFJXMXQ2Mll1UjRKb2RySVdfZFFEZ0FPMjhaV3BoandKQ1hvSzkxSTVXRXhobXVDU1ZTc25DRVFB?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Clint Eastwood, tough-guy movie star and Oscar-winning director, dies at 96",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVlRiSHVJWGhCV0RuU2FTSW8wcjZOSEJBRzRTR2l1MkFSNl84bGxiaFo1dV9FWmdpNnZMRjJsLURxS2pLREVtSHZmU1JYZkFzcFYzQ0liem9ZY3FSMlJIWUNGTFp5STNoSHRqV2VDeUNlWWNXLVpxeUlZNURVc0VONzBFOS16Zw?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Democrats who campaigned on affordability lay out 2027 plans on wages, childcare and housing",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaWc2Z1J6OTFTQ24wVjdtaUlVdmlKR1JlYUdVOGtYMkVUMUM2WDhmQ3lCQ1dTU0hXUkRqMzFBWG5vUExqRkVYYU1HQUllXzV4TU55N3ZSTUR4NzBoSDJhY0VrSWgtckg2UVFPOWZ5dEFINVpEbkxNX1kwRzQtWmEta1BoYVRrU04xS1lWblB6ZUdQUVlLV3pDaWNUQTRJVXMzU2kzV1k4VWtKNVpsVmtfVA?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Arizona pays millions to private autism schools, with limited oversight: Takeaways from AP's report",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcHY0ai05ZmdnMXBTTGozWW0yWng1Z1Ita29sWEFTUzdRQVdoanZEdzhZaFFDUDZXQ1hDcXFqdHlJRjRRQTFhLUE1OFBYR1dPelk2dHhFcXdnT0l1NTBFY1pUanRtbjdHczU1MlctSUlqcmVBMGxhcUpoUER5Nl85M2dBV3hpRkNJRk5fOS1sYzlYY0NRUVp3cmZoanlOODAyWWhpcHJnQk9WcXNOamtncFI3RzdQX0dzdTlr?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Thailand acts to curb toxic runoff from rare earth mines in Myanmar",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZUFMeGZoaWc1WVYzMzdldmkzelF6bjZtMkZCOThKeG1WVW45VFNtbDk3bHdEUWRHS3dFdHBXWU9vMGRTOTBWTnJLb3V4cGhSeWRWWktNNTZDdkhWYzRuQXlacjJRUmJCU0xveFBhcDVLcXA4U0JHM2luRVhxU3JYYl9mOEhHS1VHMWNFTUl6Nm1YbkljcGhHSzVzTjdZQkN6V2I2ZlJHZXM?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "4 divisions decided and 14 teams eliminated with 3 weeks to play in NFL season",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdXl4VjlrMnFrd2NTMGFFMnZ4WkI0Vi10YzFQNy1Ub2FXSnd5M1Vyb2hLX3pjd1pnQ04tdGVad25XSS11dS1tM0xnU2VQQVdnRWJTMlNveHlkLTMtaWdtdXlpeDJ3ZEU2T0xnYnNDY3g0WXN4ZF9sTGtyenVlNjFHTmh3?oc=5",
+    "domain": "apnews.com"
+   }
+  ],
+  "world": [
+   {
+    "title": "Photos of Santa Claus turning up in unexpected places around the world this Christmas",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOOWU4M2QwUFJoNjJhV0g5VE16NEtNYzA2Q196Tmhub280S2xJZm9KcTFReHJlMjhWak4zLXVqTWk0MXJDcWZOT3l4UjU3SHExME1Rb2U0Z0ZGTExoUE9UdjVjRFl1V2MzN3RyTzZCRlA0Qjd2T1RGckE0dFZ1SGh6cHhvVkRTb1JXQmVmaW9DY2MwZExsRVJnb1JmMkZoNGIyZFQ3VW1zSjF0Q21NNkRua1ZGaWFTOXJVZ1FMRnZ4RVJBcmVpTU9GbkpSU2ZNdw?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Finnish fighter jets shoot down suspected drone or missile in country’s airspace",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOanhoRTlqOEZKUUx4ZWpYZ2VaOEFCR21ENV9jYlpVY21IMWRwa3ZyYkhka2hSYkJXcnNHbGtoa2ZPbjFqMkdkQ3NCd0ZBQW14NTFvdXgwMGdpbWRPLVBNMDF2NS1ZQ2lYLW45U3A0WWdzQkIzYzZsVVpkVjY0SW9Va0kyaFNjU0FacHZ3?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "US stocks rise in their last full day of trading for the week",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeEt3UlVJVExRVFVzTHp1Vi0tZUMtZDNnUm53ZktfRWlNOUwxVTFLTnJjVm1qUWMtNHR2YWJCam85eFg4Y01vdnh5aXUxcGRES2Y1ZnBCZDBzaW9xc2lNTEppaDJRclR6b3JVVldYRzdvREpMSkN2ZmwtN3o2LWVpZEJzN2lZWWtGd1hhVldxZzdkTzVLbFZScm1Iaw?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQaGFfbVlCX2U5bXBBazRPRWFEbkl6TEo0UmRXNzBJM1NMUTZvZURWSHdUWlVXZUV0ejRYb1hHTno0VjdwLXoxbTcwU2hOdURvTmNTbklubVFKdFR4bWhUUkRMMl9xclF6QUtsYmc4S0t0ZFF4WkJSNmQ3bUZrQWtlXzdNcU94R0EwNkJ6eEE1TjFmanFQZDBDRjlpWXFXdw?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Arizona to host a rapid-response sterile fly facility for fight flesh-eating screwworm",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOa1ppb3RzSklxVkVFNEhnb0JBS2lJSUtPelplcEtQOC1td01XdVl6UkNyb1owY1pDTXUzSHl0Z3c2X0ItTjF6WTRJRThuTVlJb1VFLTdPREYxUTBWLWdncTBfbE1EWS1OV2czMVA5bDhsVlphd0ViXzZtem90YTVEVEItUlZEZkhsWVdDbk1PMDN5YUxJSHBjMDlJWm16NDUxZUE?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "Venezuelan man who was shot by ICE officer in Texas and later pleaded guilty to assault is released",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZjY0ZjJ2V3pXVWRzbkdLVE1TUTkzOFhNVVlzbUNOcC16dGR2OG9wWmY3eHJZRk1Kbnk2OFRoaEdKM0FFYW1ZbXVqRGptVTRmRmsxOFRTQVpBME0yc09WOHdabWpOeHAxRGVxRy1IMzhObEJfRlNOZld2MnNpX1ZnTEJoODhXOWtUYTRoSG00OW93cDR1MndUb3NuNXFHWlE?oc=5",
+    "domain": "apnews.com"
+   },
+   {
+    "title": "China fines Japanese companies over exports of critical mineral for military technology",
+    "source": "AP News",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMTQ4bDNVRFBZcG5YZ1RJZGU5N0NBbEdBUWU3N1JNRGkxTWJPNERNdTNhRjdiOWZlRHlPejVrQXhBRzlqVE9VSUoyZlBXTkxucTVRVVNrU0lKSDFMTXJybk5SZVU0d3BGRU16MGlrdHg1TUtkYlpLdndCdjlWYXpCc3o3a0p0MlhudkFjX2tOY2dtbXBZT3lwblF2QnI3S2NwSFJXSk5tak52S3cwYmlr?oc=5",
+    "domain": "apnews.com"
+   },
+   {
     "title": "Thailand seeks Russia’s help tracing 39 Thais reportedly lured into Ukraine war",
     "source": "AP News",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSERBY2xSbmNXRVJncklqVFVtRXl2M0dEUzNSVkpFUFFYa2YwSHAwMkllSTk1d0kyVmo3dGtMNkJJLTFPVWl3RE5LMVdDY2JxQkd5YWZqWTAwQ1NPMHRsUEp5SFhycU5qSnFjeThTSXZfNE5aNGFtVy1ETjUwVnN5RmYwZjNpOXRrVktWcXpybFg4R2FkMU9ER2tQeGJiei1PLW5yYUI0WUE0ZF81WXpEODRrOA?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Greek court orders prime minister’s former aide detained in latest twist of spyware scandal",
+    "title": "French government moves presidential election up 1 week after candidates complain",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWk1fZkdSb05pc2RQYWd3WGd5RTloSTNBUUxNdm5xRTR3ZncxQ0RaU3BKSGRWOXk2dG1EWEJLc0I5Rmc2dmRLZ2ZhQnlTcVNheUtsY29HSVh2YS1ieU5WUUpJSmJySFBxSUtfQUYtT2tfTmU5TXByR3Itc0J4VmVmaWIzWG9nWVNvQ25KdFhfZEJpelkydVU3MUFpRTNyaGhHcDZqS1pCR1h3UkxXVWc?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTzlOcGc2bDRlMVdjdlV0Ujk2dXRyd1poMENEWldLUlBnbFZZX2RjclZrdU50S3Y1ZS1lTUR6OExVYm5lQUxmeFFuLTBoVjJTWEZlcU93QkFKN2xmSm04RU5jUmxNZ1NJVkNaclVRMjh4bTdESnY0Z2hYdThXZnhKMXZtTlIyX3FjZ1A5SVB6ZVlyQUtaSFNzblVIRjlrVFJYQldj?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Pakistan carries out airstrikes in eastern Afghanistan, causing multiple casualties",
+    "title": "Stars, title-contenders filling the NBA’s Christmas slate of games this year",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcXFXX3A4ZGtHMmxLc0hhTHU1VVdzY25fN3EtMDVfMGFUajlnZXEtVUE2MEQtblNVUnZ2anFfRnF4ZWVFaVBWMzNrT1ljQlhQU05mem05VEpGdlBlZ2g3SjR4LXF3aEh1VVR4WHJSb0wtenp5akFUWHBoZDV0VFRVRE1qeHhLYUtBRUVXSVh6R1d4c3E5R3d4U1NsdFJLdw?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNM1haeVAzZkpGc3FKY3Z3S01fb04tbk9LUzJybFZtNFhtTDVDeXJXMW90bV9HaWQtRTk0czhJazk0MnBPVzlJZkZBWEpUc0JlRVhZUk1pV01XTXl0eVJBWUp6OFRlS2tXaGtfZEFrU0VvbmhIWkFjNGhyeEh3Vl95dzhuQm9oWjJQMVo4cg?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Fed's favored inflation measure shows prices climbed 3.8% last month, above central bank's target",
+    "title": "Sahel junta leaders vow to fight attempts to undermine their alliance as security worsens",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQU3ZkYzIwSFRaUlFqMkhMS2VUeER0REpJVlZfSmswaVgzaEo3ZUJTZWZOMGY2bHBGTTdWbm84S1d1NnRVTjl4ODlZOV9uVnQ0WWszR3Jzc3p0Qmt5ZXNPQkg4VENzS0tLVVlCRkI5MFlEQ1czSHhJRG9saFJ2RVBkZmFLRndtWFFXSnlNd0dJaXdTX0dreHQwcExLdXlYV1Bpb1ZpdA?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVTU2akJKTXJoOTU1b0JLMmo3TnFkekx0Y1RvNWM1QnFrS0tKNmdpUlNTT2l5aC10d3ZqbWdWaEV2WlN5VGM0X3QzMW50ZFFZekNoNXotYWlCOTVoYkt6eFlhQkphbVlGMVdSSnNtd3RMTjNwNUFUMk4yWXdoLWcyZWEwWmZBa28xckczTENLRzlNcHVNeFVCalFxeFJ2bWx2WHl4NWlaTU16Zw?oc=5",
     "domain": "apnews.com"
    },
    {
-    "title": "Plug-in hybrids that will take you the farthest, according to Edmunds",
+    "title": "South African police say 9 suspected illegal miners shot dead west of Johannesburg",
     "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPS2pzdm9FVTI1V0h3c0F1dm96aTVHRC1fejQxdG9XdlltNjlMSE9nMDBDQnFqd0NaTVV5eW9xNlVHUFNoV0pSa0RJY0puSHhzWW9pVnhHU3JYVzFabktRUmtxby1Hem0wT1lCcEdPZjRFdW5qelctMzJCaXVudlpmSWRKTGVUV2NDVG9tZkR6eE4?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "Commuter train derails during Tokyo’s morning rush hour, injuring at least 5 passengers",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMFVPcmxLUGJOMUJVa0FZVmVoekEyVmx3V1V4eUZ2SktjOHVfcFRNOGI1R1lSM2ZzOWVSaTE4X0dwLXE0T1htQk54QmJLR3NZWDR4Q25lcEdNcEctUVdpbmp4UEdVS0JQQzB1bG9UYUtlR3ByRV9xclVERnEwMnZieFd4bHRPLWcwVVExdE1Hck1WNlJBVGRHT0ZHbk5QQQ?oc=5",
-    "domain": "apnews.com"
-   },
-   {
-    "title": "FDA will decide next year whether to approve the first psychedelic medicine for depression",
-    "source": "AP News",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVElydGQ0VkZZUmtIU18xSmU3YkRMNTROVzM1WVBtMHh1ZldadlRpcFZfZHVHYXFMOEZLZHVuZFdseVlLX0NmREg5VnRjMmRxZjZLYmxyRUhYXzhNSDNLNEROV0d3bmJZQ3FPTHVEYlNaTmFoM3hZaVBfTEhOR3F0NGJmVTg3QTFtOXpoREVGa2o0eV92M25EVVd3RGw3a0JqWUE?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOLS01VS04THdFZEduYzJsRVM3RkYzRFlaT2VEelNqNjk5UW5fa3BaeF80RWVqY0F0VV9VZVlfT0dzTGllODlKX1N0QkU5MHhVWHl3ZUYzb3BqZjZvOHo2VjNHcjVrWFhjdkVJbHlzd3I5LVVQalVpaXFPX3I2MnhXRFBTWTJfWG5LLUlpbXg2V1BBU3hjU09VdUdYMlRxWWVnWUNqVVpB?oc=5",
     "domain": "apnews.com"
    }
   ]
